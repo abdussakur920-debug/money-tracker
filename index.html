@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>SakuAI — Smart Personal Finance Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{--bg:#0d0d0f;--card:#18181b;--card2:#222226;--line:#2c2c31;--tx:#f5f5f6;--mut:#9a9aa3;--lime:#c5f36b;--vio:#b7b5f8;--red:#f0877a;--yel:#f6e58d;--in:#c5f36b;--onlime:#14170a;--shadow:0 10px 30px rgba(0,0,0,.35);--out:#050506}
+[data-theme=light]{--bg:#f3f3f5;--card:#fff;--card2:#f0f0f3;--line:#e4e4e9;--tx:#141416;--mut:#6b6b75;--in:#3f7d10;--red:#c2402f;--shadow:0 8px 24px rgba(20,20,30,.08);--out:#dcdce1}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--out)}
+body{font-family:'Plus Jakarta Sans',Inter,system-ui,-apple-system,sans-serif;color:var(--tx);font-size:14px;line-height:1.45;display:flex;justify-content:center;font-variant-numeric:tabular-nums}
+#app{width:100%;max-width:480px;min-height:100vh;min-height:100dvh;background:var(--bg);position:relative}
+main{padding:calc(16px + env(safe-area-inset-top)) 16px calc(100px + env(safe-area-inset-bottom))}
+main.chat{padding-bottom:calc(200px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;touch-action:manipulation}
+button:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--vio);outline-offset:2px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.view{animation:up .28s ease both}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.stack>*+*{margin-top:12px}
+.row{display:flex;align-items:center;gap:10px}.between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.grow{flex:1;min-width:0}.ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+h1{font-size:21px;font-weight:800;letter-spacing:-.02em}h2{font-size:15px;font-weight:700}
+.mut{color:var(--mut)}.sm{font-size:12px}.xs{font-size:11px}.b{font-weight:700}.in{color:var(--in)}.neg{color:var(--red)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:var(--shadow)}
+.hero{background:linear-gradient(145deg,#38383f 0%,#1c1c20 55%,#141416 100%);color:#f5f5f6;border-color:#3a3a42;border-radius:26px;padding:20px;position:relative;overflow:hidden}
+.hero .mut{color:#b4b4bd}.hero .in{color:#c5f36b}
+.hero:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-70px;top:-90px;background:radial-gradient(circle,rgba(197,243,107,.22),transparent 70%);pointer-events:none}
+.big{font-size:32px;font-weight:800;letter-spacing:-.03em;word-break:break-word}
+.ic{width:40px;height:40px;border-radius:14px;background:var(--card2);display:grid;place-items:center;flex:none}
+.iconbtn{width:40px;height:40px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;flex:none;position:relative}
+.hero .iconbtn{background:rgba(255,255,255,.1);border-color:transparent;width:36px;height:36px;z-index:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:999px;padding:10px 16px;font-weight:700;font-size:13px;background:var(--card2);min-height:40px}
+.btn.p{background:var(--lime);color:var(--onlime)}.btn.v{background:var(--vio);color:#16152e}.btn.d{color:var(--red)}.btn.w{width:100%}.btn.s{padding:6px 12px;min-height:32px;font-size:12px}
+.btn:disabled{opacity:.45;cursor:default}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:12px;font-weight:600;white-space:nowrap}
+.chip.on{background:var(--lime);color:var(--onlime);border-color:var(--lime)}
+.bar{height:7px;border-radius:99px;background:var(--card2);overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:var(--lime);transition:width .5s}
+.bar i.warn{background:var(--yel)}.bar i.over{background:var(--red)}.bar i.v{background:var(--vio)}
+.tag{display:inline-block;font-size:10px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--card2)}
+.tag.warn{background:#f6e58d;color:#4a3d00}.tag.over{background:#f0877a;color:#3d0a03}.tag.ok{background:#c5f36b;color:#14170a}
+.item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:9px 0}
+.item+.item{border-top:1px solid var(--line)}
+.field{display:block;font-size:11px;font-weight:700;color:var(--mut)}
+.field input,.field select,.field textarea,input.ctl,select.ctl{display:block;width:100%;margin-top:4px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:16px;color:var(--tx);min-height:44px}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:grid;grid-template-columns:repeat(6,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);z-index:30}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:600;color:var(--mut);min-width:0;min-height:44px;justify-content:center}
+nav button span.w{width:40px;height:28px;border-radius:99px;display:grid;place-items:center;transition:background .2s}
+nav button.on{color:var(--tx)}nav button.on span.w{background:var(--lime);color:var(--onlime)}
+.fab{position:fixed;z-index:25;bottom:calc(78px + env(safe-area-inset-bottom));right:max(16px,calc(50% - 224px));width:54px;height:54px;border-radius:50%;background:var(--lime);color:var(--onlime);display:grid;place-items:center;box-shadow:var(--shadow)}
+#composer{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(68px + env(safe-area-inset-bottom));width:100%;max-width:480px;padding:8px 16px;background:linear-gradient(transparent,var(--bg) 30%);z-index:20}
+#composer form{display:flex;gap:8px;align-items:flex-end;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:6px;box-shadow:var(--shadow);margin-top:8px}
+#composer textarea{flex:1;background:none;border:0;resize:none;font-size:16px;padding:8px 12px;max-height:110px;outline:0;min-width:0}
+.send{width:42px;height:42px;border-radius:50%;background:var(--lime);color:var(--onlime);display:grid;place-items:center;flex:none}
+.msg{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.msg.me{align-items:flex-end}
+.bubble{max-width:88%;padding:11px 14px;border-radius:20px 20px 20px 6px;background:var(--card);border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+.me .bubble{background:var(--vio);color:#16152e;border-color:var(--vio);border-radius:20px 20px 6px 20px}
+.bubble details{margin-top:8px;font-size:12px;color:var(--mut)}
+.typing i{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:var(--mut);animation:bl 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,80%,100%{opacity:.25}40%{opacity:1}}
+#modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}
+#modal.open{display:flex}
+#sheet{width:100%;max-width:480px;max-height:90dvh;overflow-y:auto;background:var(--card);border-radius:28px 28px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom));animation:up .25s ease both}
+#toast{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-12px);opacity:0;pointer-events:none;z-index:70;background:var(--tx);color:var(--bg);font-weight:700;font-size:12px;padding:10px 18px;border-radius:99px;transition:.25s;max-width:90%;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}#toast.err{background:#f0877a;color:#3d0a03}
+.empty{text-align:center;padding:26px 10px;color:var(--mut);font-size:13px}.empty .ic{margin:0 auto 10px}
+svg.chart{display:block;width:100%;height:auto;overflow:visible}
+.tip{font-size:12px;text-align:center;min-height:36px;color:var(--mut);margin-top:6px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--mut)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal button{height:46px;border-radius:12px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;padding:3px;font-size:10px;min-width:0;overflow:hidden}
+.cal button.on{border-color:var(--lime);background:var(--card2)}.cal small{font-size:8px;font-weight:700;white-space:nowrap}
+.ring{position:relative;flex:none;display:grid;place-items:center}.ring>span{position:absolute;text-align:center}
+.banner{border:1px solid var(--yel);border-radius:18px;padding:12px 14px;font-size:12px}
+@media (min-width:600px){#modal{align-items:center}#sheet{border-radius:28px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.deck{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 9%;margin:0 -16px;scrollbar-width:none;perspective:900px}
+.deck::-webkit-scrollbar{display:none}
+.wc{flex:0 0 100%;max-width:360px;aspect-ratio:1.62;scroll-snap-align:center;border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;text-align:left;position:relative;overflow:hidden;color:#fff;border:2px solid transparent;transform:scale(.93);opacity:.6;transition:transform .35s,opacity .35s,box-shadow .35s}
+.wc.on{transform:none;opacity:1;border-color:var(--lime);box-shadow:0 10px 24px #0007}
+@media(hover:hover){.wc:hover{transform:rotateX(4deg) rotateY(-4deg)}}
+.wc:active{transform:scale(.97) rotateX(5deg)}
+.wc.on::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,#ffffff26 50%,transparent 60%);transform:translateX(-100%);animation:shine 1s .25s;pointer-events:none}
+@keyframes shine{to{transform:translateX(100%)}}
+.deck.enter .wc{animation:deal .45s backwards}.deck.enter .wc:nth-child(2){animation-delay:.08s}.deck.enter .wc:nth-child(3){animation-delay:.16s}
+@keyframes deal{from{opacity:0;translate:40px 0}}
+.wc span{display:block}.wc span.between{display:flex}.wc .num{font-size:15px;letter-spacing:.06em;overflow-wrap:anywhere;margin:auto 0 6px}
+.t-black{background:linear-gradient(120deg,#151515,#3a3a3d)}.t-blue{background:linear-gradient(120deg,#0b1437,#27408b)}.t-silver{background:linear-gradient(120deg,#aeb4bd,#e9ebee);color:#17181b}.t-gold{background:linear-gradient(120deg,#a8802f,#f1d992);color:#2a1f05}.t-purple{background:linear-gradient(120deg,#3d1d73,#9b55d3)}.t-emerald{background:linear-gradient(120deg,#06392c,#138a66)}.t-white{background:#f7f7f5;color:#17181b}
+.sw{display:flex;flex-wrap:wrap;gap:8px}.sw label{border-radius:10px;padding:10px 12px;font-size:12px;border:2px solid transparent}.sw label:has(:checked){border-color:var(--lime)}.sw input{position:absolute;opacity:0;width:1px}.sw label:has(:focus-visible){outline:2px solid var(--lime)}
+@media(prefers-reduced-motion:reduce){.wc,.wc::after{animation:none!important;transition:none!important}}
+.t-red{background:repeating-radial-gradient(circle at 115% 110%,#ffffff14 0 2px,transparent 2px 9px),linear-gradient(120deg,#6d0010,#d3132a)}
+.wc span.chip-ic{width:38px;height:28px;margin-top:6px;border-radius:6px;background:linear-gradient(90deg,transparent 32%,#7a5c16 32% 34%,transparent 34% 66%,#7a5c16 66% 68%,transparent 68%),linear-gradient(transparent 48%,#7a5c16 48% 52%,transparent 52%),linear-gradient(135deg,#f5df9a,#b8912f)}
+.wc .lg{max-width:76px;max-height:28px;object-fit:contain;background:#fff;border-radius:6px;padding:3px}
+</style>
+</head>
+<body>
+<div id="app">
+  <main></main>
+  <div id="composer" hidden>
+    <div class="chips" id="suggest"></div>
+    <form id="chatForm" autocomplete="off">
+      <textarea id="chatInput" rows="1" placeholder="Catat atau tanya…" aria-label="Pesan untuk AI" maxlength="1000" enterkeyhint="send"></textarea>
+      <button class="send" type="submit" aria-label="Kirim"></button>
+    </form>
+  </div>
+  <button class="fab" data-act="plus" aria-label="Tambah"></button>
+  <nav aria-label="Navigasi utama"></nav>
+  <div id="modal"><div id="sheet" role="dialog" aria-modal="true"></div></div>
+  <div id="toast" role="status"></div>
+</div>
+<script>
+'use strict';
+/* ================= 1. KONSTANTA & UTIL ================= */
+/* === ISI DARI FIREBASE CONSOLE (Project settings > Your apps > Web) === */
+const FIREBASE_CONFIG = { apiKey: 'AIzaSyA9xhcOjw3F1WRvsDiyreU_tFhzBffU8hM', authDomain: 'money-tracker-24.firebaseapp.com', projectId: 'money-tracker-24', appId: '1:944170474681:web:07f43678e916c14be50f68' };
+const SYNC_KEY = 'sakuai_sync';
+const STORAGE_KEY = 'sakuai_finance_v1';                 // kunci lama dipertahankan
+const BACKUP_KEY = 'sakuai_finance_v1_backup_pra_v2';    // salinan data sebelum migrasi
+const RESTORE_BACKUP_KEY = 'sakuai_backup_sebelum_restore';
+const AI_PROXY_STORAGE_KEY = 'sakuai_ai_proxy_url_v1';
+const SCHEMA = 2;
+
+const pad = n => String(n).padStart(2, '0');
+const isoOf = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parseISO = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d, 12); };
+const today = () => isoOf(new Date());
+const nowTime = () => { const d = new Date(); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+const addDays = (iso, n) => { const d = parseISO(iso); d.setDate(d.getDate() + n); return isoOf(d); };
+const addMonths = (iso, n) => { const d = parseISO(iso); const day = d.getDate(); d.setDate(1); d.setMonth(d.getMonth() + n); d.setDate(Math.min(day, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate())); return isoOf(d); };
+const monthStart = iso => iso.slice(0, 7) + '-01';
+const monthEnd = iso => { const d = parseISO(iso); return isoOf(new Date(d.getFullYear(), d.getMonth() + 1, 0, 12)); };
+const daysBetween = (a, b) => Math.round((parseISO(b) - parseISO(a)) / 864e5) + 1;
+const validISO = s => /^\d{4}-\d{2}-\d{2}$/.test(String(s)) && isoOf(parseISO(s)) === s;
+const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const sum = (arr, f) => arr.reduce((s, x) => s + f(x), 0);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+const MONTHS = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+const MONTHS_S = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'];
+const DAYS = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+function fmtDate(iso, long) {
+  if (!validISO(iso)) return iso || '-';
+  if (!long && iso === today()) return 'Hari ini';
+  if (!long && iso === addDays(today(), -1)) return 'Kemarin';
+  const d = parseISO(iso);
+  return `${d.getDate()} ${(long ? MONTHS : MONTHS_S)[d.getMonth()]}${long || d.getFullYear() !== new Date().getFullYear() ? ' ' + d.getFullYear() : ''}`;
+}
+const fmtMonth = iso => `${MONTHS[parseISO(iso).getMonth()]} ${parseISO(iso).getFullYear()}`;
+const rp = n => { n = Math.round(Number(n) || 0); return (n < 0 ? '-' : '') + 'Rp' + Math.abs(n).toLocaleString('id-ID'); };
+const rpShort = n => {
+  const a = Math.abs(n), s = n < 0 ? '-' : '';
+  const f = (v) => v.toFixed(v >= 100 ? 0 : 1).replace(/\.0$/, '').replace('.', ',');
+  if (a >= 1e9) return s + f(a / 1e9) + ' M';
+  if (a >= 1e6) return s + f(a / 1e6) + ' jt';
+  if (a >= 1e3) return s + Math.round(a / 1e3) + ' rb';
+  return s + Math.round(a);
+};
+const pctStr = n => (Math.round(n * 10) / 10).toString().replace('.', ',') + '%';
+
+/* ================= 2. KATEGORI ================= */
+const CATEGORY_META = {
+  'Gaji': { icon: 'brief', color: '#C5F36B', group: 'income', subs: ['Gaji pokok', 'Tunjangan', 'Lembur'] },
+  'Bonus': { icon: 'gift', color: '#B7B5F8', group: 'income', subs: ['THR', 'Bonus kinerja'] },
+  'Investasi': { icon: 'trend', color: '#6FD3F5', group: 'income', subs: ['Dividen', 'Bunga', 'Capital gain'] },
+  'Freelance': { icon: 'laptop', color: '#7EE2B8', group: 'income', subs: ['Proyek', 'Komisi'] },
+  'Penjualan': { icon: 'tag', color: '#F7E58A', group: 'income', subs: [] },
+  'Pemberian': { icon: 'heart', color: '#F59BC4', group: 'income', subs: ['Keluarga', 'Hadiah'] },
+  'Pemasukan Lain': { icon: 'plus', color: '#9CA3AF', group: 'income', subs: [] },
+  'Makanan & Jajan': { icon: 'food', color: '#FF9F5A', group: 'keinginan', subs: ['Makan utama', 'Kopi & minuman', 'Camilan'] },
+  'Hangout': { icon: 'users', color: '#F472B6', group: 'keinginan', subs: ['Nongkrong', 'Nonton'] },
+  'Belanja Online': { icon: 'bag', color: '#A78BFA', group: 'keinginan', subs: ['Fashion', 'Skincare', 'Elektronik'] },
+  'Hiburan': { icon: 'play', color: '#FB7185', group: 'keinginan', subs: ['Langganan', 'Game'] },
+  'Transportasi': { icon: 'car', color: '#60A5FA', group: 'kebutuhan', subs: ['Ojol', 'Bensin', 'Parkir', 'Transport umum', 'Servis'] },
+  'Internet': { icon: 'wifi', color: '#22D3EE', group: 'kebutuhan', subs: ['WiFi'] },
+  'Paket Data': { icon: 'phone', color: '#818CF8', group: 'kebutuhan', subs: ['Kuota', 'Pulsa'] },
+  'Tagihan': { icon: 'receipt', color: '#FACC15', group: 'kebutuhan', subs: ['Listrik', 'Air', 'Sewa/Kos', 'Cicilan', 'Asuransi'] },
+  'Kesehatan': { icon: 'pulse', color: '#34D399', group: 'kebutuhan', subs: ['Obat', 'Dokter'] },
+  'Pendidikan': { icon: 'book', color: '#38BDF8', group: 'kebutuhan', subs: ['Sekolah/Kuliah', 'Buku'] },
+  'Upgrade Skill': { icon: 'spark', color: '#2DD4BF', group: 'keinginan', subs: ['Kursus'] },
+  'Mama': { icon: 'heart', color: '#FB7185', group: 'kebutuhan', subs: [] },
+  'Keluarga': { icon: 'users', color: '#FDA4AF', group: 'kebutuhan', subs: [] },
+  'Biaya Transaksi': { icon: 'receipt', color: '#A1A1AA', group: 'kebutuhan', subs: ['Admin', 'Transfer'] },
+  'Pengeluaran Tak Terduga': { icon: 'alert', color: '#EAB308', group: 'kebutuhan', subs: [] },
+  'Lainnya': { icon: 'box', color: '#9CA3AF', group: 'keinginan', subs: [] },
+};
+const catMeta = c => CATEGORY_META[c] || CATEGORY_META['Lainnya'];
+const catsFor = type => Object.keys(CATEGORY_META).filter(c => (type === 'income') === (CATEGORY_META[c].group === 'income'));
+const CARD_KINDS = { 'Debit Card': 'Bank', 'Credit Card': 'Bank', 'Savings Account': 'Bank', 'Bank Account': 'Bank', 'E-Wallet': 'E-Wallet', 'Cash Wallet': 'Tunai' };
+const CARD_THEMES = { black: 'Matte Black', blue: 'Midnight Blue', silver: 'Silver', gold: 'Gold', purple: 'Purple', emerald: 'Emerald', white: 'White', red: 'Merah' };
+const logoImg = (v, alt) => String(v).startsWith('data:image/png;base64,') ? `<img class="lg" src="${esc(v)}" alt="${alt}">` : '';
+const cardOf = w => {
+  const c = w.card || {};
+  return { kind: CARD_KINDS[c.kind] ? c.kind : w.type === 'E-Wallet' ? 'E-Wallet' : w.type === 'Tunai' ? 'Cash Wallet' : 'Bank Account', theme: CARD_THEMES[c.theme] ? c.theme : w.type === 'E-Wallet' ? 'purple' : w.type === 'Tunai' ? 'emerald' : 'black', logoBank: c.logoBank || '', logoNet: c.logoNet || '', number: c.number || '', holder: c.holder || '', bank: c.bank || '', exp: c.exp || '' };
+};
+const primaryId = () => (activeWallets().find(w => w.id === D().settings.defaultWalletId) || activeWallets()[0])?.id;
+const selectedId = () => activeWallets().some(w => w.id === ui.card) ? ui.card : primaryId();
+function walletDeck() {
+  const sel_ = selectedId();
+  return `<div class="deck">${activeWallets().map(w => { const c = cardOf(w); return `<button class="wc t-${c.theme} ${w.id === sel_ ? 'on' : ''}" data-act="cardTap" data-id="${esc(w.id)}"><span class="between"><b class="ell">${esc(w.name)}</b>${logoImg(c.logoBank, 'Logo bank')}</span><span class="xs ell">${esc([w.id === primaryId() ? '★ Utama' : '', c.kind, c.bank].filter(Boolean).join(', '))}</span><span class="chip-ic"></span><span class="num">${esc(c.number || 'Nomor belum diisi')}</span><b style="font-size:21px">${money(w.balance)}</b><span class="between xs"><span class="ell">${esc(c.holder || D().userName)}</span><span>${esc(c.exp)}</span>${logoImg(c.logoNet, 'Logo jaringan')}</span></button>`; }).join('')}</div>
+  <div class="grid2"><button class="btn s" data-act="cardDetail">Detail kartu</button><button class="btn s" data-act="cardPrimary">Jadikan utama</button></div>`;
+}
+const WALLET_TYPES = ['Bank', 'E-Wallet', 'Tunai'];
+const ASSET_KINDS = ['Deposito', 'Reksa Dana', 'Saham', 'Emas', 'Aset lainnya'];
+const TYPE_LABEL = { income: 'Pemasukan', expense: 'Pengeluaran', transfer: 'Transfer', adjustment: 'Penyesuaian saldo', asset_buy: 'Beli aset', asset_sell: 'Tarik investasi', unknown: 'Belum jelas' };
+
+/* ================= 3. DATA: CONTOH BAWAAN, MIGRASI, SIMPAN ================= */
+/* Data bawaan dari file versi lama. Hanya dipakai jika pengguna memilihnya saat pertama kali membuka. */
+const LEGACY_SEED = () => ({
+  userName: 'Kamu', dailyBudgetBase: 73642, liquidInvestment: 58335708, fixedAsset: 0,
+  wallets: [
+    { id: 'blu', name: 'Blu · Bank', type: 'Bank', balance: 5299219 },
+    { id: 'shopeepay', name: 'ShopeePay', type: 'E-Wallet', balance: 154600 },
+    { id: 'krom', name: 'Krom Bank', type: 'Bank', balance: 706958 },
+    { id: 'cash', name: 'Cash', type: 'Tunai', balance: 60000 },
+  ],
+  budgets: [['b1', 'Internet', 240000], ['b2', 'Transportasi', 200000], ['b3', 'Pengeluaran Tak Terduga', 180000], ['b4', 'Mama', 1000000], ['b5', 'Paket Data', 80000], ['b6', 'Upgrade Skill', 200000]].map(([id, category, limit]) => ({ id, category, limit })),
+  goals: [
+    { id: 'g1', title: 'manifesting rumah impian ❤️', emoji: '🏡', target: 1200000000, current: 49206448, targetDate: '31 Agt 2045', linkedTx: 15 },
+    { id: 'g2', title: 'kado ultah mama', emoji: '👩', target: 700000, current: 514000, targetDate: '31 Jan 2027', linkedTx: 1 },
+  ],
+  transactions: [
+    ['t1', 'Gaji Bulanan', 5000000, 'income', 'blu', 'Gaji', '01'], ['t2', 'Dividen Reksadana', 52602, 'income', 'krom', 'Investasi', '01'],
+    ['t3', 'Kirim ke Mama', 1000000, 'expense', 'blu', 'Mama', '03'], ['t4', 'WiFi Rumah', 232215, 'expense', 'blu', 'Internet', '04'],
+    ['t5', 'Bensin & Ojol', 150000, 'expense', 'shopeepay', 'Transportasi', '02'], ['t6', 'Paket Data Telkomsel', 75000, 'expense', 'blu', 'Paket Data', '05'],
+    ['t7', 'Kursus Online UI/UX', 195000, 'expense', 'blu', 'Upgrade Skill', '09'], ['t8', 'Servis Kunci Motor', 73000, 'expense', 'cash', 'Pengeluaran Tak Terduga', '10'],
+    ['t9', 'Kopi & Nongkrong', 121000, 'expense', 'blu', 'Hangout', '20'], ['t10', 'Belanja Skincare', 100000, 'expense', 'shopeepay', 'Belanja Online', '22'],
+    ['t11', 'jajan adik', 15000, 'expense', 'cash', 'Pengeluaran Tak Terduga', '23'], ['t12', 'sandal', 38000, 'expense', 'blu', 'Belanja Online', '24'],
+    ['t13', 'gorengan', 15000, 'expense', 'cash', 'Makanan & Jajan', '26'],
+  ].map(([id, name, amount, type, walletId, category, d]) => ({ id, name, amount, type, walletId, category, date: '2026-12-' + d })),
+  pendingDrafts: [['d1', 'mie ayam', 25000, 'Hangout'], ['d2', 'es teh', 5000, 'Makanan & Jajan'], ['d3', 'gojek', 8000, 'Transportasi']].map(([id, name, amount, category]) => ({ id, name, amount, type: 'expense', walletId: 'blu', category, date: '2026-12-27' })),
+  chatMessages: [],
+});
+const EMPTY_DATA = () => ({ userName: 'Kamu', dailyBudgetBase: 0, liquidInvestment: 0, fixedAsset: 0, wallets: [{ id: 'cash', name: 'Cash', type: 'Tunai', balance: 0 }], budgets: [], goals: [], transactions: [], pendingDrafts: [], chatMessages: [] });
+
+function parseIndoDate(str) {
+  if (validISO(str)) return str;
+  const m = String(str || '').toLowerCase().match(/(\d{1,2})?\s*([a-z]{3,})\.?\s*(\d{4})/);
+  if (!m) return '';
+  const map = { jan: 0, feb: 1, peb: 1, mar: 2, apr: 3, mei: 4, may: 4, jun: 5, jul: 6, agt: 7, agu: 7, aug: 7, sep: 8, okt: 9, oct: 9, nov: 10, nop: 10, des: 11, dec: 11 };
+  const mo = map[m[2].slice(0, 3)];
+  if (mo === undefined) return '';
+  return m[1] ? isoOf(new Date(+m[3], mo, +m[1], 12)) : isoOf(new Date(+m[3], mo + 1, 0, 12));
+}
+
+const num = v => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
+function isValidData(d) { return !!d && typeof d === 'object' && Array.isArray(d.wallets) && Array.isArray(d.transactions); }
+
+/* Migrasi bersifat aditif: tidak ada data lama yang dibuang. */
+function migrate(d) {
+  d.userName = String(d.userName || 'Kamu');
+  d.dailyBudgetBase = num(d.dailyBudgetBase);
+  d.wallets = d.wallets.filter(Boolean).map(w => ({ ...w, id: String(w.id || uid('w')), name: String(w.name || 'Dompet'), type: w.type || 'Bank', balance: num(w.balance) }));
+  for (const k of ['budgets', 'goals', 'pendingDrafts', 'chatMessages', 'debts']) d[k] = Array.isArray(d[k]) ? d[k].filter(Boolean) : [];
+  d.transactions = d.transactions.filter(Boolean).map(t => ({ ...t, id: t.id || uid('t'), amount: num(t.amount), type: t.type || 'expense', category: t.category || 'Lainnya', date: validISO(t.date) ? t.date : today(), name: String(t.name || t.category || 'Transaksi') }));
+  if (!Array.isArray(d.assets)) {
+    d.assets = [];
+    if (num(d.liquidInvestment)) d.assets.push({ id: 'a_liquid', name: 'Investasi Likuid', kind: 'Aset lainnya', value: num(d.liquidInvestment), liquid: true, updatedAt: today(), note: 'Dipindahkan dari "Aset Likuid" versi lama', history: [] });
+    if (num(d.fixedAsset)) d.assets.push({ id: 'a_fixed', name: 'Aset Tetap', kind: 'Aset lainnya', value: num(d.fixedAsset), liquid: false, updatedAt: today(), note: 'Dipindahkan dari "Aset Tetap" versi lama', history: [] });
+  }
+  d.goals = d.goals.map(g => ({ ...g, id: g.id || uid('g'), title: String(g.title || 'Target'), target: num(g.target), current: num(g.current), deadline: g.deadline ?? parseIndoDate(g.targetDate), history: Array.isArray(g.history) ? g.history : [] }));
+  d.budgets = d.budgets.map(b => ({ ...b, id: b.id || uid('b'), limit: num(b.limit) }));
+  d.pendingDrafts = d.pendingDrafts.map(p => ({ kind: 'tx', ...p, id: p.id || uid('d') }));
+  d.chatMessages = d.chatMessages.filter(m => m.id !== 'm_loading');
+  d.settings = { theme: 'dark', hideBalance: false, defaultWalletId: '', monthlyBudget: 0, ...(d.settings || {}) };
+  d.aiContext = d.aiContext || {};
+  d.schemaVersion = SCHEMA;
+  return d;
+}
+
+/* Sinkronisasi akun. base = isi terakhir yang sama antara HP ini dan akun. */
+const cloud = {
+  user: null, remote: undefined, conflict: false, status: '', timer: 0,
+  base() { try { const x = JSON.parse(localStorage.getItem(SYNC_KEY)); return x?.uid === this.user?.uid ? x.data : null; } catch (e) { return null; } },
+  mark(data) { localStorage.setItem(SYNC_KEY, JSON.stringify({ uid: this.user.uid, data })); },
+  changed() { clearTimeout(this.timer); this.timer = setTimeout(() => this.sync(), 1200); },
+  async push() {
+    const data = JSON.stringify(store.data);
+    try { this.status = 'Menyimpan…'; await this.set(data); this.mark(data); this.status = 'Tersinkron'; }
+    catch (e) { this.status = 'Gagal sinkron: ' + (e.code || e.message); toast(this.status, true); }
+  },
+  pull() {
+    const d = JSON.parse(this.remote);
+    if (!isValidData(d)) return toast('Data akun tidak terbaca', true);
+    store.data = migrate(d); store.fresh = false; this.mark(this.remote); this.conflict = false; this.status = 'Tersinkron';
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(store.data)); this.mark(JSON.stringify(store.data)); render_();
+  },
+  sync() {
+    if (!this.user || this.remote === undefined || store.corrupt || this.conflict) return;
+    if (this.remote === null) { if (!store.fresh) this.push(); return; }
+    if (store.fresh) return this.pull();
+    const local = JSON.stringify(store.data), base = this.base();
+    if (local === this.remote) { this.mark(local); this.status = 'Tersinkron'; }
+    else if (local === base) this.pull();
+    else if (this.remote === base) this.push();
+    else { this.conflict = true; openSheet('Data berbeda', '<p class="mut" style="margin-bottom:14px">Data di HP ini dan di akun tidak sama. Yang tidak dipilih akan tertimpa. File cadangan data HP ini bisa diunduh dulu.</p><div class="stack"><button class="btn w" data-act="backup">Backup data HP ini</button><button class="btn p w" data-act="cloudRemote">Pakai data akun</button><button class="btn d w" data-act="cloudLocal">Pakai data HP ini</button></div>'); }
+  },
+  async init() {
+    if (!FIREBASE_CONFIG.apiKey) return;
+    try {
+      const url = n => `https://www.gstatic.com/firebasejs/13.4.0/firebase-${n}.js`;
+      const [A, U, F] = await Promise.all(['app', 'auth', 'firestore'].map(n => import(url(n))));
+      const app = A.initializeApp(FIREBASE_CONFIG), auth = U.getAuth(app), db = F.getFirestore(app);
+      let stop = null;
+      this.login = name => {
+        const provider = name === 'apple' ? new U.OAuthProvider('apple.com') : new U.GoogleAuthProvider();
+        U.signInWithPopup(auth, provider).catch(e => toast('Login gagal: ' + e.code, true));
+      };
+      this.logout = () => U.signOut(auth);
+      U.onAuthStateChanged(auth, user => {
+        stop?.(); this.user = user; this.remote = undefined; this.conflict = false;
+        if (user) {
+          const ref = F.doc(db, 'users', user.uid);
+          this.set = data => F.setDoc(ref, { data, updatedAt: F.serverTimestamp() });
+          stop = F.onSnapshot(ref, snap => {
+            if (snap.metadata.hasPendingWrites || (snap.metadata.fromCache && !snap.exists())) return;
+            this.remote = snap.exists() ? snap.data().data : null; this.sync();
+          }, e => toast('Gagal sinkron: ' + e.code, true));
+        }
+        if (ui.view === 'settings') render_();
+      });
+    } catch (e) { console.error(e); this.status = 'Layanan login tidak bisa dimuat'; }
+  },
+};
+const accountCard = () => `<div class="card stack"><h2>Akun</h2>${!FIREBASE_CONFIG.apiKey ? '<p class="mut xs">Login belum diaktifkan: isi FIREBASE_CONFIG.</p>' : cloud.user ? `<p class="mut xs">${esc(cloud.user.email || cloud.user.displayName || 'Sudah masuk')}. ${esc(cloud.status)}</p><button class="btn w" data-act="cloudLogout">Keluar</button>` : '<p class="mut xs">Masuk supaya data bisa dibuka di HP lain.</p><button class="btn p w" data-act="cloudLogin" data-p="google">Masuk dengan Google</button><button class="btn w" data-act="cloudLogin" data-p="apple">Masuk dengan Apple</button>'}</div>`;
+const store = { data: null, fresh: false, corrupt: false, saveError: false };
+function loadData() {
+  let raw = null;
+  try { raw = localStorage.getItem(STORAGE_KEY); } catch (e) { store.saveError = true; }
+  if (!raw) { store.fresh = true; store.data = migrate(EMPTY_DATA()); return; }
+  try {
+    const d = JSON.parse(raw);
+    if (!isValidData(d)) throw new Error('format');
+    if (!(d.schemaVersion >= SCHEMA) && !localStorage.getItem(BACKUP_KEY)) localStorage.setItem(BACKUP_KEY, raw);
+    store.data = migrate(d);
+    saveData();
+  } catch (e) {
+    console.error('Data tidak terbaca', e);
+    store.corrupt = true;                       // jangan pernah menimpa data yang gagal dibaca
+    try { localStorage.setItem('sakuai_rusak_' + Date.now(), raw); } catch (_) {}
+    store.data = migrate(EMPTY_DATA());
+  }
+}
+function saveData() {
+  if (store.corrupt || store.fresh) return false;
+  const d = store.data;
+  d.liquidInvestment = sum(d.assets.filter(a => a.liquid), a => a.value);
+  d.fixedAsset = sum(d.assets.filter(a => !a.liquid), a => a.value);
+  if (d.chatMessages.length > 200) d.chatMessages = d.chatMessages.slice(-200);
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); store.saveError = false; cloud.changed(); return true; }
+  catch (e) { store.saveError = true; return false; }
+}
+/* Semua perubahan data lewat sini: jika gagal, data dikembalikan seperti semula. */
+function transact(fn) {
+  const before = JSON.stringify(store.data);
+  try {
+    const out = fn(store.data);
+    if (!saveData() && store.saveError) throw new Error('Penyimpanan penuh atau diblokir browser');
+    return out;
+  } catch (e) { store.data = JSON.parse(before); throw e; }
+}
+
+/* ================= 4. BUKU BESAR (SALDO) ================= */
+const D = () => store.data;
+const wallet = id => D().wallets.find(w => w.id === id);
+const activeWallets = () => D().wallets.filter(w => !w.archived);
+const wName = id => wallet(id)?.name || '(dompet terhapus)';
+const asset = id => D().assets.find(a => a.id === id);
+const goal = id => D().goals.find(g => g.id === id);
+
+function applyTx(t, sign) {
+  const a = num(t.amount) * sign;
+  const w = (id, v) => { const x = wallet(id); if (x) x.balance = Math.round(x.balance + v); };
+  const as = (id, v) => { const x = asset(id); if (x) x.value = Math.round(x.value + v); };
+  let goalDelta = a;
+  if (t.type === 'expense') { w(t.walletId, -a); goalDelta = -a; }
+  else if (t.type === 'income' || t.type === 'adjustment') w(t.walletId, a);
+  else if (t.type === 'transfer') { w(t.walletId, -a); w(t.toWalletId, a); }
+  else if (t.type === 'asset_buy') { w(t.walletId, -a); as(t.assetId, a); }
+  else if (t.type === 'asset_sell') { as(t.assetId, -a); w(t.walletId, a); goalDelta = -a; }
+  if (t.goalId && goal(t.goalId)) goal(t.goalId).current = Math.max(0, goal(t.goalId).current + goalDelta);
+}
+function validateTx(t) {
+  if (!(t.type in TYPE_LABEL) || t.type === 'unknown') return 'Jenis transaksi belum dipilih';
+  if (!Number.isFinite(+t.amount) || (t.type === 'adjustment' ? +t.amount === 0 : +t.amount <= 0)) return 'Nominal harus lebih dari 0';
+  if (Math.abs(t.amount) > 1e12) return 'Nominal tidak masuk akal';
+  if (!validISO(t.date)) return 'Tanggal tidak valid';
+  if (!wallet(t.walletId)) return 'Pilih dompet';
+  if (t.type === 'transfer') { if (!wallet(t.toWalletId)) return 'Pilih dompet tujuan'; if (t.toWalletId === t.walletId) return 'Dompet asal dan tujuan tidak boleh sama'; }
+  if ((t.type === 'asset_buy' || t.type === 'asset_sell') && !asset(t.assetId)) return 'Pilih aset';
+  if (t.type === 'asset_sell' && asset(t.assetId).value < +t.amount) return 'Nilai aset tidak mencukupi';
+  return '';
+}
+function cleanTx(t) {
+  const out = { id: t.id || uid('t'), name: String(t.name || t.category || TYPE_LABEL[t.type]).trim().slice(0, 60), amount: Math.round(+t.amount), type: t.type, walletId: t.walletId, category: t.type === 'transfer' ? 'Transfer' : t.type === 'adjustment' ? 'Penyesuaian' : t.type.startsWith('asset') ? 'Aset' : (t.category || 'Lainnya'), date: t.date, time: t.time || '', note: String(t.note || '').slice(0, 200), sub: t.sub || '', createdAt: t.createdAt || Date.now() };
+  if (t.type === 'transfer') out.toWalletId = t.toWalletId;
+  if (t.type.startsWith('asset')) out.assetId = t.assetId;
+  if (t.goalId) out.goalId = t.goalId;
+  return out;
+}
+function addTx(t) {
+  const err = validateTx(t); if (err) throw new Error(err);
+  return transact(d => { const c = cleanTx(t); applyTx(c, 1); d.transactions.unshift(c); return c; });
+}
+function updateTx(id, patch) {
+  const old = D().transactions.find(t => t.id === id); if (!old) throw new Error('Transaksi tidak ditemukan');
+  return transact(d => {
+    const i = d.transactions.findIndex(t => t.id === id);
+    applyTx(d.transactions[i], -1);
+    const merged = { ...d.transactions[i], ...patch };
+    const err = validateTx(merged); if (err) throw new Error(err);
+    const c = cleanTx(merged); applyTx(c, 1); d.transactions[i] = c; return c;
+  });
+}
+function deleteTx(id) {
+  return transact(d => {
+    const i = d.transactions.findIndex(t => t.id === id); if (i < 0) throw new Error('Transaksi tidak ditemukan');
+    applyTx(d.transactions[i], -1); d.transactions.splice(i, 1);
+  });
+}
+const findDuplicate = t => D().transactions.find(x => x.id !== t.id && x.type === t.type && x.amount === +t.amount && x.walletId === t.walletId && x.date === t.date && String(x.name).toLowerCase() === String(t.name || '').trim().toLowerCase());
+
+/* ================= 5. ANALITIK ================= */
+const walletTotal = () => sum(activeWallets(), w => w.balance);
+const assetTotal = () => sum(D().assets, a => a.value);
+const debtTotal = () => sum(D().debts, x => x.amount);
+const netWorth = () => walletTotal() + assetTotal() - debtTotal();
+const txIn = (from, to) => D().transactions.filter(t => t.date >= from && t.date <= to);
+function summarize(from, to) {
+  const list = txIn(from, to), byCat = {};
+  let income = 0, expense = 0;
+  for (const t of list) {
+    if (t.type === 'income') income += t.amount;
+    else if (t.type === 'expense') { expense += t.amount; byCat[t.category] = (byCat[t.category] || 0) + t.amount; }
+  }
+  const saved = income - expense;
+  return { from, to, list, income, expense, saved, ratio: income > 0 ? saved / income * 100 : null, byCat, cats: Object.entries(byCat).sort((a, b) => b[1] - a[1]) };
+}
+const firstDate = () => D().transactions.reduce((m, t) => t.date < m ? t.date : m, today());
+/* Rentang periode + pembanding dengan jumlah hari yang setara */
+function periodRange(key, custom) {
+  const t = today(); let from, to = t, label, pFrom, pTo;
+  if (key === 'today') { from = t; label = 'Hari ini'; pFrom = pTo = addDays(t, -1); }
+  else if (key === 'yesterday') { from = to = addDays(t, -1); label = 'Kemarin'; pFrom = pTo = addDays(t, -2); }
+  else if (key === 'week') { from = addDays(t, -((parseISO(t).getDay() + 6) % 7)); label = 'Minggu ini'; pFrom = addDays(from, -7); pTo = addDays(t, -7); }
+  else if (key === 'lastweek') { from = addDays(t, -((parseISO(t).getDay() + 6) % 7) - 7); to = addDays(from, 6); label = 'Minggu lalu'; pFrom = addDays(from, -7); pTo = addDays(to, -7); }
+  else if (key === 'lastmonth') { from = monthStart(addMonths(monthStart(t), -1)); to = monthEnd(from); label = 'Bulan lalu'; pFrom = addMonths(from, -1); pTo = monthEnd(pFrom); }
+  else if (key === '3m' || key === '6m' || key === '1y') { const n = key === '3m' ? 3 : key === '6m' ? 6 : 12; from = addMonths(monthStart(t), -(n - 1)); label = n === 12 ? '1 tahun' : n + ' bulan'; pFrom = addMonths(from, -n); pTo = addMonths(t, -n); }
+  else if (key === 'custom' && custom && validISO(custom.from) && validISO(custom.to)) { [from, to] = custom.from <= custom.to ? [custom.from, custom.to] : [custom.to, custom.from]; label = `${fmtDate(from)} – ${fmtDate(to)}`; const n = daysBetween(from, to); pTo = addDays(from, -1); pFrom = addDays(pTo, -(n - 1)); }
+  else if (/^\d{4}-\d{2}$/.test(key)) { from = key + '-01'; to = monthEnd(from); label = fmtMonth(from); pFrom = addMonths(from, -1); pTo = monthEnd(pFrom); }
+  else { from = monthStart(t); label = 'Bulan ini'; pFrom = addMonths(from, -1); pTo = addMonths(t, -1); }
+  return { key, from, to, label, pFrom, pTo };
+}
+const elapsedDays = (from, to) => Math.max(1, daysBetween(from, to > today() ? today() : to));
+function avgMonthly(field = 'expense') {
+  const t = today(), from = [addDays(t, -89), firstDate()].sort()[1];
+  const s = summarize(from, t);
+  return s[field] / Math.max(1, daysBetween(from, t) / 30.4);
+}
+/* Saldo & kekayaan pada tanggal lampau dihitung mundur dari posisi sekarang */
+function balanceAt(date) {
+  let v = walletTotal();
+  for (const t of D().transactions) if (t.date > date) {
+    if (t.type === 'income' || t.type === 'adjustment') v -= t.amount;
+    else if (t.type === 'expense' || t.type === 'asset_buy') v += t.amount;
+    else if (t.type === 'asset_sell') v -= t.amount;
+  }
+  return v;
+}
+function netWorthAt(date) {
+  let v = netWorth();
+  for (const t of D().transactions) if (t.date > date) {
+    if (t.type === 'income' || t.type === 'adjustment') v -= t.amount;
+    else if (t.type === 'expense') v += t.amount;
+  }
+  for (const a of D().assets) for (const h of a.history || []) if (h.date > date) v -= (h.value - h.prev);
+  return v;
+}
+function series(from, to) {
+  to = to > today() ? today() : to;
+  if (from > to) from = to;
+  const n = daysBetween(from, to), step = n <= 14 ? 'day' : n <= 70 ? 'week' : 'month', out = [];
+  let a = from;
+  while (a <= to) {
+    let b = step === 'day' ? a : step === 'week' ? addDays(a, 6) : monthEnd(a);
+    if (b > to) b = to;
+    const s = summarize(a, b), has = b >= firstDate();
+    out.push({ label: step === 'month' ? MONTHS_S[parseISO(a).getMonth()] : `${parseISO(a).getDate()}/${parseISO(a).getMonth() + 1}`, long: a === b ? fmtDate(a) : `${fmtDate(a)} – ${fmtDate(b)}`, income: s.income, expense: s.expense, balance: has ? balanceAt(b) : null, net: has ? netWorthAt(b) : null });
+    a = addDays(b, 1);
+  }
+  return out;
+}
+function budgetStatus(monthIso = today()) {
+  const s = summarize(monthStart(monthIso), monthEnd(monthIso));
+  return D().budgets.map(b => { const used = s.byCat[b.category] || 0, p = b.limit > 0 ? used / b.limit * 100 : 0; return { ...b, used, left: b.limit - used, pct: p, state: p > 100 ? 'over' : p >= 80 ? 'warn' : 'ok' }; });
+}
+function suggestBudgets() {
+  const t = today(), from = [addMonths(monthStart(t), -3), firstDate()].sort()[1];
+  const s = summarize(from, t), months = Math.max(1, daysBetween(from, t) / 30.4);
+  return s.cats.map(([category, v]) => ({ category, avg: v / months, limit: Math.ceil((v / months) * (catMeta(category).group === 'keinginan' ? 0.9 : 1.05) / 10000) * 10000 })).filter(x => x.limit >= 10000);
+}
+function recurring() {
+  const g = {};
+  for (const t of D().transactions) if (t.type === 'expense' || t.type === 'income') {
+    const k = t.type + '|' + t.name.toLowerCase().replace(/[^a-z ]/g, '').trim(); (g[k] = g[k] || []).push(t);
+  }
+  return Object.values(g).filter(l => l.length >= 2).map(l => {
+    l.sort((a, b) => a.date.localeCompare(b.date));
+    const months = new Set(l.map(t => t.date.slice(0, 7))).size, avg = sum(l, t => t.amount) / l.length;
+    const stable = l.every(t => Math.abs(t.amount - avg) <= avg * 0.25);
+    return stable && (months >= 2 || l.length >= 3) ? { name: l.at(-1).name, type: l[0].type, avg, count: l.length, last: l.at(-1).date, monthly: months >= 2 } : null;
+  }).filter(Boolean);
+}
+function anomalies() {
+  const exp = D().transactions.filter(t => t.type === 'expense'), since = addDays(today(), -45);
+  if (exp.length < 6) return [];
+  const median = a => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
+  const all = median(exp.map(t => t.amount));
+  return exp.filter(t => t.date >= since).map(t => {
+    const peers = exp.filter(x => x.category === t.category && x.id !== t.id).map(x => x.amount);
+    const base = peers.length >= 3 ? median(peers) : all;
+    return t.amount > base * 3 && t.amount > all * 2 ? { t, factor: t.amount / base, basis: peers.length >= 3 ? 'kategori ' + t.category : 'transaksimu' } : null;
+  }).filter(Boolean).sort((a, b) => b.t.amount - a.t.amount);
+}
+function healthScore() {
+  const t = today(), from = [addDays(t, -89), firstDate()].sort()[1], s = summarize(from, t);
+  const span = daysBetween(from, t), monthlyExp = avgMonthly('expense'), parts = [];
+  const clamp = v => Math.max(0, Math.min(1, v));
+  const add = (label, weight, score, reason) => parts.push({ label, weight, score: score === null ? null : clamp(score), reason });
+  add('Rasio tabungan', 25, s.income > 0 ? s.ratio / 30 : null, s.income > 0 ? `${pctStr(s.ratio)} dari pemasukan tersisa (ideal ≥ 30%)` : 'Belum ada catatan pemasukan');
+  add('Pengeluaran vs pemasukan', 15, s.income > 0 ? (100 - s.expense / s.income * 100) / 40 : null, s.income > 0 ? `Pengeluaran ${pctStr(s.expense / s.income * 100)} dari pemasukan (ideal ≤ 60%)` : 'Belum ada catatan pemasukan');
+  const b = budgetStatus();
+  add('Konsistensi anggaran', 20, b.length ? b.filter(x => x.state !== 'over').length / b.length : null, b.length ? `${b.filter(x => x.state !== 'over').length} dari ${b.length} anggaran bulan ini tidak terlampaui` : 'Belum ada anggaran');
+  const liquid = walletTotal() + sum(D().assets.filter(a => a.liquid), a => a.value), cover = monthlyExp > 0 ? liquid / monthlyExp : null;
+  add('Dana darurat', 25, cover === null ? null : cover / 6, cover === null ? 'Belum ada catatan pengeluaran' : `Aset likuid cukup untuk ±${(Math.round(cover * 10) / 10).toString().replace('.', ',')} bulan pengeluaran (ideal 6)`);
+  const old = span >= 60 ? netWorthAt(addDays(t, -60)) : null;
+  add('Pertumbuhan kekayaan', 10, old === null ? null : 0.5 + (netWorth() - old) / Math.max(1, Math.abs(old)) * 5, old === null ? 'Butuh riwayat minimal 2 bulan' : `Kekayaan bersih ${netWorth() >= old ? 'naik' : 'turun'} ${rp(Math.abs(netWorth() - old))} dalam 60 hari`);
+  const inst = sum(D().debts, x => num(x.monthlyPayment)), mInc = avgMonthly('income');
+  add('Kewajiban utang', 10, D().debts.length && mInc > 0 ? 1 - (inst / mInc) / 0.5 : null, D().debts.length ? (mInc > 0 ? `Cicilan ${rp(inst)}/bulan, ${pctStr(inst / mInc * 100)} dari pemasukan rata-rata` : 'Perlu data pemasukan') : 'Belum ada data utang (tidak dinilai)');
+  const avail = parts.filter(p => p.score !== null), weight = sum(avail, p => p.weight);
+  const enough = weight >= 50 && s.income > 0 && s.list.filter(x => x.type === 'expense').length >= 5;
+  const score = enough ? Math.round(sum(avail, p => p.score * p.weight) / weight * 100) : null;
+  return { score, parts, coverage: weight, span, label: score === null ? 'Data belum cukup' : score >= 80 ? 'Sangat sehat' : score >= 65 ? 'Sehat' : score >= 45 ? 'Perlu perhatian' : 'Rawan', confidence: span < 60 || weight < 80 ? 'sementara' : 'cukup kuat' };
+}
+function monthsLeft(deadline) { return deadline ? Math.max(0, daysBetween(today(), deadline) - 1) / 30.4 : null; }
+function goalInfo(g) {
+  const remain = Math.max(0, g.target - g.current), p = g.target > 0 ? Math.min(100, g.current / g.target * 100) : 0;
+  const since = addDays(today(), -89), deps = (g.history || []).filter(h => h.date >= since && h.amount > 0);
+  const linked = D().transactions.filter(t => t.goalId === g.id && t.date >= since && ['income', 'transfer', 'asset_buy'].includes(t.type));
+  const all = [...deps, ...linked];
+  let rate = 0, basis = '';
+  if (all.length >= 2) { const first = all.reduce((m, x) => x.date < m ? x.date : m, today()); rate = sum(all, x => x.amount) / Math.max(1, daysBetween(first, today()) / 30.4); basis = 'rata-rata setoran ke target ini'; }
+  const ml = monthsLeft(g.deadline);
+  return { remain, pct: p, rate, basis, eta: remain === 0 ? today() : rate > 0 ? addDays(today(), Math.ceil(remain / rate * 30.4)) : '', need: ml === null || remain === 0 ? null : remain / Math.max(1, ml), monthsLeft: ml };
+}
+function moveGoal(id, amount) {
+  return transact(() => {
+    const g = goal(id); if (!g) throw new Error('Target tidak ditemukan');
+    if (!amount) throw new Error('Nominal harus lebih dari 0');
+    if (g.current + amount < 0) throw new Error('Saldo target tidak mencukupi');
+    g.current += amount; g.history.unshift({ id: uid('h'), date: today(), amount });
+  });
+}
+function setAssetValue(a, value) { const prev = a.value; a.history = a.history || []; a.history.push({ date: today(), prev, value }); a.value = value; a.updatedAt = today(); }
+/* =====================================================================
+   6. MESIN AI SAKUAI
+   normalisasi → intent → entitas → konteks → validasi → rencana →
+   konfirmasi → eksekusi → pembaruan data → laporan
+   ===================================================================== */
+const SLANG = { gw: 'aku', gue: 'aku', gua: 'aku', sy: 'saya', duit: 'uang', duid: 'uang', bln: 'bulan', kmrn: 'kemarin', kmrin: 'kemarin', kemaren: 'kemarin', kmren: 'kemarin', udh: 'sudah', udah: 'sudah', dah: 'sudah', gk: 'tidak', ga: 'tidak', gak: 'tidak', nggak: 'tidak', ngga: 'tidak', enggak: 'tidak', engga: 'tidak', nda: 'tidak', bgt: 'banget', tf: 'transfer', trf: 'transfer', trs: 'terus', trus: 'terus', truss: 'terus', dr: 'dari', dri: 'dari', yg: 'yang', blm: 'belum', skrg: 'sekarang', skrng: 'sekarang', tgl: 'tanggal', brp: 'berapa', brapa: 'berapa', gmn: 'bagaimana', gimana: 'bagaimana', pke: 'pake', buwat: 'buat', bwt: 'buat', utk: 'untuk', sm: 'sama', ama: 'sama', klo: 'kalau', kalo: 'kalau', kl: 'kalau', dpt: 'dapat', dapet: 'dapat', byr: 'bayar', mkn: 'makan', tmn: 'teman', nyokap: 'mama', bokap: 'papa', mamah: 'mama' };
+function normalize(text) {
+  return ' ' + String(text).toLowerCase().replace(/[“”]/g, '"').replace(/\b[a-z]+\b/g, w => SLANG[w] || w).replace(/\s+/g, ' ').trim() + ' ';
+}
+
+/* ---------- Angka ---------- */
+const NUMW = { nol: 0, satu: 1, dua: 2, tiga: 3, empat: 4, lima: 5, enam: 6, tujuh: 7, delapan: 8, sembilan: 9 };
+function wordsToDigits(s) {
+  s = s.replace(/\bsetengah juta\b/g, '500000').replace(/\bsejuta\b/g, '1 juta').replace(/\bseribu\b/g, '1 ribu').replace(/\bgoceng\b/g, '5000').replace(/\bceban\b/g, '10000').replace(/\bnoban\b/g, '20000').replace(/\b(goban|gocap)\b/g, '50000').replace(/\bseceng\b/g, '1000');
+  const W = '(?:nol|satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh|sebelas|seratus|belas|puluh|ratus)';
+  return s.replace(new RegExp(`\\b${W}(?: ${W})*(?=\\s*(?:ribu|rb|juta|jt|miliar|milyar)\\b)|\\b(?:seratus|${W}(?: ${W})* (?:ratus|puluh))\\b`, 'g'), phrase => {
+    let total = 0, cur = 0;
+    for (const w of phrase.split(' ')) {
+      if (w in NUMW) cur = NUMW[w];
+      else if (w === 'sepuluh') { total += 10; cur = 0; } else if (w === 'sebelas') { total += 11; cur = 0; }
+      else if (w === 'seratus') { total += 100; cur = 0; } else if (w === 'belas') { total += cur + 10; cur = 0; }
+      else if (w === 'puluh') { total += cur * 10; cur = 0; } else if (w === 'ratus') { total += cur * 100; cur = 0; }
+    }
+    return String(total + cur);
+  });
+}
+const MONTH_RX = 'januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember|jan|feb|mar|apr|jun|jul|agt|agu|sep|okt|nov|des';
+const AMOUNT_RX = /(rp\.?\s*)?(\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:[.,]\d+)?)(?:\s*(juta|jt|miliar|milyar|ribu|rb|k(?![a-z]))(an)?)?/g;
+function findAmounts(s) {
+  const out = []; let m; AMOUNT_RX.lastIndex = 0;
+  while ((m = AMOUNT_RX.exec(s))) {
+    let [full, cur, digits, unit] = m;
+    const before = s.slice(0, m.index), after = s.slice(m.index + full.length);
+    let value = /^\d{1,3}(\.\d{3})+/.test(digits) ? parseFloat(digits.replace(/\./g, '').replace(',', '.')) : parseFloat(digits.replace(',', '.'));
+    if (/[a-z]$/.test(before) && !cur) continue;
+    if (unit) value *= /^(juta|jt)$/.test(unit) ? 1e6 : /^mil/.test(unit) ? 1e9 : 1e3;
+    else {
+      if (/(tanggal|jam|pukul|no\.?|nomor) *$/.test(before)) continue;
+      if (/^ *(hari|bulan|tahun|minggu|x\b|kali|%|persen|orang|pcs|buah|porsi|gelas)/.test(after) || /^[\/\-]\d/.test(after) || /\d[\/\-]$/.test(before)) continue;
+      if (new RegExp(`(${MONTH_RX}) *$`).test(before) && value >= 2000 && value <= 2100) continue;
+      if (!cur && value < 500) continue;
+    }
+    let len = full.length, x;
+    if (unit && /^(juta|jt)$/.test(unit)) {
+      if ((x = after.match(/^ ?setengah\b/))) { value += 5e5; len += x[0].length; }
+      else if ((x = after.match(/^(\d{1,3})(?![\d.,a-z])/))) { value += +x[1] * (x[1].length === 3 ? 1e3 : x[1].length === 2 ? 1e4 : 1e5); len += x[0].length; }
+    }
+    if (value > 0) out.push({ value: Math.round(value), start: m.index, end: m.index + len });
+    AMOUNT_RX.lastIndex = m.index + len;
+  }
+  return out;
+}
+
+/* ---------- Tanggal & waktu ---------- */
+function findDate(s) {
+  const t = today(); let date = null, time = '', m;
+  if (/kemarin lusa|lusa kemarin|2 hari (yang )?lalu/.test(s)) date = addDays(t, -2);
+  else if ((m = s.match(/(\d+) hari (yang )?(lalu|kemarin)/))) date = addDays(t, -m[1]);
+  else if (/(?<!bulan |minggu |tahun )\bkemarin\b|\bsemalam\b|\btadi malam kemarin\b/.test(s)) date = addDays(t, -1);
+  else if (/minggu (lalu|kemarin)/.test(s)) date = addDays(t, -7);
+  else if ((m = s.match(new RegExp(`(?:tanggal )?\\b(\\d{1,2}) (${MONTH_RX})\\b(?: (\\d{4}))?`)))) {
+    const y = m[3] || t.slice(0, 4); date = parseIndoDate(`${m[1]} ${m[2].slice(0, 3)} ${y}`); if (!m[3] && date > t) date = addMonths(date, -12);
+  } else if ((m = s.match(/\btanggal (\d{1,2})\b/))) {
+    date = t.slice(0, 8) + pad(Math.min(31, Math.max(1, +m[1]))); if (date > t) date = addMonths(date, -1);
+  } else if ((m = s.match(/\bhari (senin|selasa|rabu|kamis|jumat|sabtu|minggu)\b/))) {
+    const target = DAYS.findIndex(d => d.toLowerCase() === m[1]); let diff = (parseISO(t).getDay() - target + 7) % 7; date = addDays(t, -(diff || 7));
+  } else if (/\b(hari ini|tadi|barusan|baru saja)\b/.test(s)) date = t;
+  if ((m = s.match(/\b(?:jam|pukul) (\d{1,2})(?:[.:](\d{2}))?/))) { let h = +m[1]; if (/sore|malam/.test(s) && h < 12) h += 12; if (h < 24) time = `${pad(h)}:${m[2] || '00'}`; }
+  else if (/tadi pagi|pagi tadi/.test(s)) time = '08:00'; else if (/tadi siang|siang tadi/.test(s)) time = '12:30'; else if (/tadi sore|sore tadi/.test(s)) time = '16:30'; else if (/tadi malam|semalam/.test(s)) time = '20:00';
+  if (date && !validISO(date)) date = null;
+  return { date, time };
+}
+
+/* ---------- Dompet ---------- */
+const KNOWN_PROVIDERS = ['bca', 'bni', 'bri', 'mandiri', 'gopay', 'ovo', 'dana', 'jago', 'seabank', 'bsi', 'cimb', 'linkaja', 'jenius', 'permata', 'flip', 'neobank', 'superbank', 'shopeepay', 'krom', 'blu'];
+function walletAliases(w) {
+  const n = w.name.toLowerCase().replace(/·/g, ' ').replace(/\s+/g, ' ').trim();
+  const set = new Set([n, n.replace(/\b(bank|dompet|e-wallet|rekening)\b/g, '').trim()]);
+  if (/shopee/.test(n)) ['shopeepay', 'shopee pay', 'spay', 'sopipay', 'sopi pay'].forEach(a => set.add(a));
+  if (w.type === 'Tunai' && /cash|tunai|kas/.test(n)) ['cash', 'tunai', 'uang tunai', 'kes'].forEach(a => set.add(a));
+  if (/gopay/.test(n)) set.add('go pay');
+  if (/\bblu\b/.test(n)) ['blu', 'blu bca', 'bank blu'].forEach(a => set.add(a));
+  return [...set].filter(a => a.length >= 2);
+}
+function findWallets(s) {
+  const found = [], rx = a => new RegExp(`(?<![a-z0-9])${a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![a-z0-9])`, 'g');
+  const cands = []; activeWallets().forEach(w => walletAliases(w).forEach(a => cands.push({ a, id: w.id })));
+  if (activeWallets().some(w => /shopee/i.test(w.name))) cands.push({ a: 'shopee', id: activeWallets().find(w => /shopee/i.test(w.name)).id, needPrep: true });
+  cands.sort((x, y) => y.a.length - x.a.length);
+  for (const c of cands) {
+    let m; const r = rx(c.a);
+    while ((m = r.exec(s))) {
+      const i = m.index, end = i + c.a.length, before = s.slice(0, i);
+      if (found.some(f => i < f.end && end > f.start)) continue;
+      if (c.a === 'dana' && /^ darurat/.test(s.slice(end))) continue;
+      const prep = (before.match(/\b(dari|ke|pake|pakai|via|lewat|di|dengan|bayar|masuk|saldo|rekening)(?: (?:rekening|bank|dompet|akun))? *$/) || [])[1] || '';
+      if (c.needPrep && !/^(dari|pake|pakai|via|lewat|ke)$/.test(prep)) continue;
+      found.push({ id: c.id, start: i, end, prep });
+    }
+  }
+  return found.sort((a, b) => a.start - b.start);
+}
+function unknownProvider(s) {
+  const have = activeWallets().flatMap(walletAliases);
+  return KNOWN_PROVIDERS.find(p => new RegExp(`\\b(dari|ke|pake|pakai|via|lewat|rekening)\\s+(bank )?${p}\\b(?! darurat)`).test(s) && !have.some(a => a.includes(p)));
+}
+
+/* ---------- Kategori ---------- */
+const CAT_RULES = [
+  ['Biaya Transaksi', /biaya (admin|transfer|transaksi)|admin bank/],
+  ['Paket Data', /kuota|paket data|pulsa|telkomsel|indosat|\bxl\b|\baxis\b/],
+  ['Internet', /wifi|internet|indihome|biznet|myrepublic/],
+  ['Transportasi', /gojek|goride|gocar|grab(?!food)|ojol|ojek|bensin|pertalite|pertamax|parkir|\btol\b|kereta|\bkrl\b|\bmrt\b|\bbus\b|angkot|taksi|bengkel|servis (motor|mobil)|tambal|ongkos|transport/],
+  ['Makanan & Jajan', /makan|sarapan|nasi|\bmie?\b|bakso|ayam|kopi|\bteh\b|\bes\b|minum|jajan|snack|cemilan|gorengan|roti|martabak|seblak|boba|sate|soto|geprek|warteg|gofood|grabfood|shopeefood|kuliner|coffee/],
+  ['Tagihan', /listrik|\bpln\b|token|pdam|tagihan|cicilan|angsuran|\bkos(an)?\b|kontrakan|\bsewa\b|bpjs|asuransi|pajak|iuran/],
+  ['Kesehatan', /obat|dokter|apotek|klinik|vitamin|rumah sakit|periksa/],
+  ['Upgrade Skill', /kursus|bootcamp|webinar|sertifikasi|\bskill\b|\bles\b|kelas online/],
+  ['Pendidikan', /kuliah|\bspp\b|\bukt\b|sekolah|\bbuku\b|alat tulis|fotokopi|pendidikan/],
+  ['Hiburan', /netflix|spotify|youtube premium|disney|game|diamond|langganan|konser/],
+  ['Hangout', /nongkrong|hangout|cafe|kafe|bioskop|nonton|karaoke|jalan-jalan/],
+  ['Mama', /\bmama\b|\bibu\b|bunda/],
+  ['Keluarga', /\badik\b|\badek\b|kakak|\bayah\b|\bpapa\b|ortu|orang tua|keluarga|nenek|kakek/],
+  ['Belanja Online', /shopee|tokped|tokopedia|lazada|tiktok shop|checkout|\bbaju\b|celana|sepatu|sandal|skincare|make ?up|\btas\b|belanja|online/],
+  ['Pengeluaran Tak Terduga', /rusak|denda|mendadak|darurat|tak terduga|kecelakaan|hilang/],
+];
+const INCOME_RULES = [['Gaji', /gaji|upah|honor/], ['Bonus', /bonus|\bthr\b|insentif/], ['Investasi', /dividen|\bbunga\b|imbal|return|cuan|kupon/], ['Freelance', /freelance|proyek|project|komisi|klien|client/], ['Penjualan', /\bjual|jualan|laku|dagang/], ['Pemberian', /dikasih|hadiah|angpao|kiriman|\bdari (mama|papa|ayah|ibu|kakak|om|tante|nenek|kakek|teman|pacar)\b|(mama|papa|ayah|ibu) (kasih|ngasih|transfer|kirim)/]];
+function categorize(text, type) {
+  const s = String(text).toLowerCase();
+  for (const [c, r] of (type === 'income' ? INCOME_RULES : CAT_RULES)) if (r.test(s)) return { category: c, certain: true };
+  return { category: type === 'income' ? 'Pemasukan Lain' : 'Lainnya', certain: false };
+}
+function findCategory(s) {
+  const direct = Object.keys(CATEGORY_META).filter(c => c.length > 3).sort((a, b) => b.length - a.length).find(c => s.includes(c.toLowerCase()));
+  if (direct) return direct;
+  if (/\bjajan|\bmakan(an)?\b|kuliner/.test(s)) return 'Makanan & Jajan';
+  if (/transport/.test(s)) return 'Transportasi';
+  if (/belanja/.test(s)) return 'Belanja Online';
+  for (const [c, r] of CAT_RULES) if (r.test(s)) return c;
+  return null;
+}
+const ASSET_RX = /(emas|reksa ?dana|saham|deposito|investasi|kripto|crypto|obligasi|\bsbn\b|\brdpu\b)/;
+function assetKind(word) { return /emas/.test(word) ? 'Emas' : /reksa|rdpu/.test(word) ? 'Reksa Dana' : /saham/.test(word) ? 'Saham' : /deposito/.test(word) ? 'Deposito' : 'Aset lainnya'; }
+function matchAsset(s) {
+  const byName = D().assets.find(a => s.includes(a.name.toLowerCase()));
+  if (byName) return byName;
+  const m = s.match(ASSET_RX); if (!m) return null;
+  const named = D().assets.filter(a => a.name.toLowerCase().includes(m[1]));
+  if (named.length === 1) return named[0];
+  if (m[1] === 'investasi' && D().assets.length === 1) return D().assets[0];
+  const same = D().assets.filter(a => a.kind === assetKind(m[1]) && assetKind(m[1]) !== 'Aset lainnya');
+  return same.length === 1 ? same[0] : null;
+}
+function matchGoal(s) {
+  let best = null, score = 0;
+  for (const g of D().goals) {
+    const words = g.title.toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 2 && !['dana', 'buat', 'untuk', 'manifesting', 'impian', 'target', 'beli'].includes(w));
+    const n = words.filter(w => new RegExp(`\\b${w}\\b`).test(s)).length + (s.includes(g.title.toLowerCase()) ? 3 : 0);
+    if (n > score) { best = g; score = n; }
+  }
+  return best;
+}
+
+/* ---------- Ekstraksi transaksi ---------- */
+const INCOME_RX = /\b(gaji(an)?|gajian|dapat|terima|menerima|diterima|dikasih|dikirimin|dikirimi|ditransfer|ditf|masuk|bonus|thr|dividen|cashback|refund|laku|dibayar|pemasukan|nemu|komisi|honor|angpao)\b|(mama|papa|ayah|ibu|teman|kakak) (kasih|ngasih|transfer|kirim)/;
+const EXPENSE_RX = /\b(beli|bayar|habis|abis|keluar(in)?|jajan|makan|minum|naik|sewa|langganan|isi bensin|traktir|nraktir|donasi|sumbang|pengeluaran|checkout)\b/;
+const PERSON_RX = /\bke (si )?(mama|papa|ayah|ibu|adik|adek|kakak|abang|teman|pacar|orang|nenek|kakek|om|tante|ortu|bos|ibu kos)\b/;
+
+function detectType(s, wallets) {
+  const am = s.match(ASSET_RX);
+  if (am && /\b(jual|cairin|cairkan|mencairkan|tarik|redeem|withdraw)\b/.test(s)) return 'asset_sell';
+  if (am && /\b(beli|invest|investasi(kan|in)?|nambah|tambah|top ?up|setor|masukin|nabung)\b/.test(s) && !/dividen|bunga|imbal/.test(s)) return 'asset_buy';
+  if (/saldo awal|(sesuaikan|koreksi|set) saldo|\bsaldo\b.*\b(sekarang|jadi|adalah|ada)\b/.test(s)) return 'adjustment';
+  if (/tarik tunai|tarik (uang )?(dari )?atm/.test(s)) return 'transfer';
+  const moving = /\b(transfer|pindah(in|kan)?|top ?up|isi saldo|kirim(in)?|setor(in)?|masukin)\b/.test(s);
+  if (/\b(ditransfer|dikirimin|dikirimi|dikasih|transfer masuk|dapat transfer|terima transfer)\b/.test(s) || /(mama|papa|ayah|ibu|teman|kakak) (kasih|ngasih|transfer|kirim)/.test(s)) return 'income';
+  if (moving && new Set(wallets.map(w => w.id)).size >= 2) return 'transfer';
+  if (/top ?up|isi saldo/.test(s) && wallets.length) return 'transfer';
+  if (moving && PERSON_RX.test(s)) return 'expense';
+  if (/\b(transfer|pindah(in|kan)?)\b/.test(s) && !/\b(bayar|beli)\b/.test(s)) return 'ambiguous_transfer';
+  if (/\bkirim(in)?\b/.test(s)) return 'expense';
+  if (INCOME_RX.test(s) && !/\b(bayar|beli)\b/.test(s)) return 'income';
+  if (EXPENSE_RX.test(s)) return 'expense';
+  return '';
+}
+const FILLER = /\b(aku|saya|tadi|barusan|baru saja|hari ini|kemarin( lusa)?|semalam|lusa|(tadi )?(pagi|siang|sore|malam)|habis|abis|keluar(in)?|sebesar|senilai|seharga|harga|uang|buat|untuk|bayar(nya)?|pake|pakai|via|lewat|dengan|dari|ke|masukin|masuk|simpan(in)?|catat(in)?|tolong|dong|ya|yah|nih|sih|deh|kok|juga|terus|dan|lalu|semua(nya)?|sudah|dapat|beli|jam \d+([.:]\d+)?|pukul \d+([.:]\d+)?|tanggal \d+|rekening|dompet|bank|rp|eh|kayaknya|itu|ini|sekitar|an)\b/g;
+function extractName(seg, amounts, wallets) {
+  let t = seg.split('');
+  [...amounts, ...wallets].forEach(r => { for (let i = r.start; i < r.end; i++) t[i] = ' '; });
+  t = t.join('').replace(new RegExp(`\\b(pake|pakai|via|lewat|dari|ke) (bank )?(${KNOWN_PROVIDERS.join('|')})\\b(?! darurat)`, 'g'), ' ').replace(FILLER, ' ').replace(new RegExp(`\\b\\d{1,2} (${MONTH_RX})( \\d{4})?\\b`, 'g'), ' ').replace(/[^a-z0-9&\/ -]/g, ' ').replace(/\s+/g, ' ').trim();
+  return t ? (t[0].toUpperCase() + t.slice(1)).slice(0, 40) : '';
+}
+/* Pecah kalimat panjang menjadi satu klausa per nominal */
+function splitClauses(s) {
+  const amounts = findAmounts(s);
+  if (amounts.length <= 1) return { clauses: [s], globalWallet: null };
+  const parts = s.split(/(?:[;\n]+|,(?!\d)|\.(?!\d)|\bterus\b|\blalu\b|\bkemudian\b|\bdan\b|\bsama\b(?! (mama|papa|ayah|ibu|teman|pacar|adik|kakak))|\bplus\b|\+|\b(habis|abis) itu\b)/).filter(p => p && p.trim() && !/^(habis|abis)$/.test(p));
+  const clauses = []; let prefix = '', globalWallet = null;
+  for (const p of parts) {
+    const am = findAmounts(' ' + p.trim() + ' '), w = findWallets(' ' + p.trim() + ' ');
+    if (!am.length) {
+      if (w.length && /\b(bayar(nya)?|semua(nya)?|pake|pakai|dari|masuk(in)?|via)\b/.test(p)) globalWallet = w[0].id;
+      else prefix += ' ' + p;
+      continue;
+    }
+    const seg = ' ' + (prefix + ' ' + p).replace(/\s+/g, ' ').trim() + ' '; prefix = '';
+    const sm = seg.match(/\bsemua(nya)? (pake|pakai|via|dari|lewat|ke)\b.*$/);
+    if (sm && findWallets(sm[0]).length) globalWallet = findWallets(sm[0])[0].id;
+    const a2 = findAmounts(seg);
+    if (a2.length <= 1) { clauses.push(seg); continue; }
+    const after = /^ *(buat|untuk) /.test(seg.slice(a2[0].end));
+    let cut = 0;
+    for (let i = 0; i < a2.length; i++) {
+      const end = i === a2.length - 1 ? seg.length : after ? a2[i + 1].start : a2[i].end;
+      clauses.push(' ' + seg.slice(cut, end).trim() + ' '); cut = end;
+    }
+  }
+  if (prefix && clauses.length) clauses[clauses.length - 1] += prefix + ' ';
+  return { clauses, globalWallet };
+}
+function extractTransactions(s) {
+  const { clauses, globalWallet } = splitClauses(s);
+  const whole = findDate(s); let lastDate = null, lastType = '';
+  /* satu dompet disebut di akhir kalimat ("... 10k roti 5k cash") berlaku untuk semuanya */
+  const ids = new Set(clauses.flatMap(c => findWallets(c).map(w => w.id)));
+  const tail = clauses.length > 1 && ids.size === 1 && findWallets(clauses.at(-1)).some(w => !clauses.at(-1).slice(w.end).trim().replace(/^(ya|aja|saja|dong|semua)$/, ''));
+  const shared = globalWallet || (tail ? [...ids][0] : null);
+  return clauses.map(seg => {
+    const amounts = findAmounts(seg), wallets = findWallets(seg), dt = findDate(seg);
+    lastDate = dt.date || lastDate;
+    let type = detectType(seg, wallets);
+    const name0 = extractName(seg, amounts, wallets);
+    if (!type) type = lastType || (name0 ? 'expense' : 'unknown');
+    if (type === 'income' || type === 'expense') lastType = type;
+    const d = { kind: 'tx', id: uid('d'), amount: amounts[0]?.value || 0, type, walletId: '', toWalletId: '', assetId: '', category: '', name: '', date: lastDate || whole.date || today(), time: dt.time || '' };
+    const byPrep = p => wallets.find(w => p.test(w.prep));
+    if (type === 'transfer' || type === 'ambiguous_transfer') {
+      d.type = 'transfer'; d.ambiguous = type === 'ambiguous_transfer';
+      const from = byPrep(/^dari$/), to = byPrep(/^ke$/);
+      if (/tarik tunai|tarik .*atm/.test(seg)) { d.walletId = from?.id || wallets.find(w => wallet(w.id).type !== 'Tunai')?.id || ''; d.toWalletId = activeWallets().find(w => w.type === 'Tunai')?.id || ''; }
+      else if (from || to) { d.walletId = from?.id || wallets.find(w => w.id !== to?.id)?.id || ''; d.toWalletId = to?.id || wallets.find(w => w.id !== d.walletId)?.id || ''; }
+      else if (wallets.length >= 2) { d.walletId = wallets[0].id; d.toWalletId = wallets[1].id; if (/top ?up|isi saldo/.test(seg)) [d.walletId, d.toWalletId] = [d.toWalletId, d.walletId].reverse(); }
+      else if (wallets.length === 1) { if (/top ?up|isi saldo|\bke\b/.test(seg) && !/\bdari\b/.test(seg)) d.toWalletId = wallets[0].id; else d.walletId = wallets[0].id; }
+      if (/top ?up|isi saldo/.test(seg) && wallets.length >= 2 && !from && !to) { const src = byPrep(/^(pake|pakai|via)$/); d.walletId = src?.id || wallets[1].id; d.toWalletId = wallets.find(w => w.id !== d.walletId).id; }
+      d.name = 'Transfer';
+    } else {
+      d.walletId = wallets[0]?.id || shared || '';
+      const am = seg.match(ASSET_RX);
+      if (type === 'asset_buy' || type === 'asset_sell') {
+        const a = matchAsset(seg);
+        d.assetId = a?.id || (type === 'asset_buy' ? 'new:' + assetKind(am[1]) : '');
+        d.name = `${type === 'asset_buy' ? 'Beli' : 'Tarik'} ${a?.name || (assetKind(am[1]) === 'Aset lainnya' ? am[1] : assetKind(am[1]))}`;
+      } else if (type === 'adjustment') { d.name = 'Saldo awal'; d.setBalance = true; }
+      else {
+        const person = seg.match(/\b(?:dari|dikasih|sama) (?:si )?(mama|papa|ayah|ibu|adik|kakak|teman|pacar|nenek|kakek|om|tante|bos|kantor|klien)\b|\b(mama|papa|ayah|ibu|teman|kakak) (?:kasih|ngasih|transfer|kirim)/);
+        d.category = categorize(seg, d.type === 'income' ? 'income' : 'expense').category;
+        d.name = name0 || d.category;
+        if (d.type === 'income' && person) { const who = person[1] || person[2]; d.name = 'Uang dari ' + who[0].toUpperCase() + who.slice(1); if (d.category === 'Pemasukan Lain') d.category = 'Pemberian'; }
+        const g = /\b(nabung|tabung|tabungan|sisih|celengan)\b/.test(seg) ? matchGoal(seg) : null;
+        if (g) d.goalId = g.id;
+      }
+    }
+    if (!d.walletId && D().settings.defaultWalletId && d.type !== 'transfer' && wallet(D().settings.defaultWalletId)) d.walletId = D().settings.defaultWalletId;
+    return d;
+  });
+}
+
+/* ---------- Validasi & rencana ---------- */
+function missingSlots(d) {
+  if (d.kind !== 'tx') return [];
+  const m = [];
+  if (!d.amount) m.push('amount');
+  if (d.type === 'unknown') m.push('type');
+  if (d.type === 'transfer') { if (!wallet(d.walletId)) m.push('walletId'); if (!wallet(d.toWalletId) || d.toWalletId === d.walletId) m.push('toWalletId'); }
+  else if (!wallet(d.walletId)) m.push('walletId');
+  if (d.type?.startsWith('asset') && !asset(d.assetId) && !String(d.assetId).startsWith('new:')) m.push('assetId');
+  return m;
+}
+const walletChips = except => activeWallets().filter(w => w.id !== except).slice(0, 5).map(w => w.name);
+function askFor(d) {
+  const miss = missingSlots(d), a = d.amount ? rp(d.amount) : '';
+  const label = d.name && d.name !== d.category ? ` “${d.name}”` : '';
+  if (miss.includes('amount')) return { text: `Berapa nominal${label}?`, chips: [] };
+  if (miss.includes('type')) return { text: `${a} ini pemasukan, pengeluaran, atau transfer antar-rekening?`, chips: ['Pengeluaran', 'Pemasukan', 'Transfer'] };
+  if (d.type === 'transfer') {
+    if (miss.includes('walletId') && miss.includes('toWalletId')) return { text: `Transfer ${a} tersebut dari rekening mana dan ke mana?${d.ambiguous ? ' Kalau ke orang lain, bilang saja “ke orang lain” supaya dicatat sebagai pengeluaran.' : ''}`, chips: [...activeWallets().slice(0, 2).flatMap(x => activeWallets().filter(y => y.id !== x.id).slice(0, 1).map(y => `dari ${x.name} ke ${y.name}`)), 'ke orang lain'] };
+    if (miss.includes('walletId')) return { text: `Transfer ${a} ke ${wName(d.toWalletId)} diambil dari rekening mana?`, chips: walletChips(d.toWalletId) };
+    if (miss.includes('toWalletId')) return { text: `Transfer ${a} dari ${wName(d.walletId)} dikirim ke rekening mana?`, chips: [...walletChips(d.walletId), 'ke orang lain'] };
+  }
+  if (miss.includes('assetId')) return { text: `Aset mana yang ditarik?`, chips: D().assets.map(x => x.name).slice(0, 5) };
+  if (miss.includes('walletId')) return { text: `${TYPE_LABEL[d.type]} ${a}${label} ${d.type === 'income' || d.type === 'asset_sell' ? 'masuk ke' : d.type === 'adjustment' ? 'untuk' : 'dibayar dari'} dompet mana?`, chips: walletChips() };
+  return null;
+}
+function describeDraft(d) {
+  if (d.kind === 'tx') {
+    const dir = d.type === 'transfer' ? `${d.walletId ? wName(d.walletId) : '?'} → ${d.toWalletId ? wName(d.toWalletId) : '?'}` : d.walletId ? wName(d.walletId) : 'dompet belum dipilih';
+    return `${TYPE_LABEL[d.type]} ${rp(d.amount)}${d.category && d.type !== 'transfer' ? ' · ' + d.category : ''}${d.type !== 'transfer' && d.name !== d.category ? ' (' + d.name + ')' : ''} · ${dir}${d.date !== today() ? ' · ' + fmtDate(d.date) : ''}`;
+  }
+  const t = D().transactions.find(x => x.id === d.txId);
+  if (d.kind === 'update') return `Ubah “${t?.name || '?'}”: ` + Object.entries(d.patch).map(([k, v]) => k === 'amount' ? `${rp(t?.amount)} → ${rp(v)}` : k === 'walletId' ? `dompet → ${wName(v)}` : k === 'toWalletId' ? `tujuan → ${wName(v)}` : k === 'category' ? `kategori → ${v}` : k === 'date' ? `tanggal → ${fmtDate(v)}` : `${k} → ${v}`).join(', ');
+  if (d.kind === 'delete') return t ? `Hapus “${t.name}” ${rp(t.amount)} (${fmtDate(t.date)}). Saldo dikembalikan.` : 'Hapus transaksi';
+  if (d.kind === 'wallet') return `Dompet baru ${d.name} (${d.wtype}) · saldo awal ${rp(d.balance)}`;
+  if (d.kind === 'budget') return 'Anggaran bulanan: ' + d.items.map(i => `${i.category} ${rp(i.limit)}`).join(', ');
+  if (d.kind === 'goal') return `Target baru “${d.title}” ${rp(d.target)}${d.deadline ? ' · tenggat ' + fmtDate(d.deadline, true) : ''}`;
+  if (d.kind === 'goal_move') return `${d.amount > 0 ? 'Tambah' : 'Kurangi'} tabungan “${goal(d.goalId)?.title}” ${rp(Math.abs(d.amount))}`;
+  if (d.kind === 'asset') return d.assetId ? `Perbarui nilai ${asset(d.assetId)?.name}: ${rp(asset(d.assetId)?.value)} → ${rp(d.value)}` : `Aset baru ${d.name} (${d.akind}) ${rp(d.value)}`;
+  if (d.kind === 'debt') return `Utang “${d.name}” ${rp(d.amount)}`;
+  return 'Tindakan';
+}
+function draftWarnings(d) {
+  const w = [];
+  if (d.kind !== 'tx' || missingSlots(d).length) return w;
+  if (['expense', 'transfer', 'asset_buy'].includes(d.type) && wallet(d.walletId).balance < d.amount) w.push(`Saldo ${wName(d.walletId)} hanya ${rp(wallet(d.walletId).balance)}`);
+  if (findDuplicate(d)) w.push('Mirip transaksi yang sudah tercatat, cek agar tidak dobel');
+  if (d.type === 'expense') { const b = budgetStatus(d.date).find(x => x.category === d.category); if (b && b.used + d.amount > b.limit) w.push(`Anggaran ${d.category} akan terlampaui ${rp(b.used + d.amount - b.limit)}`); }
+  return w;
+}
+
+/* ---------- Eksekusi (hanya setelah konfirmasi) ---------- */
+function executeDraft(id) {
+  const d = D().pendingDrafts.find(x => x.id === id); if (!d) throw new Error('Draf sudah diproses');
+  const miss = missingSlots(d); if (miss.length) throw new Error(askFor(d).text);
+  return transact(data => {
+    let msg = '';
+    if (d.kind === 'tx') {
+      const t = { ...d, id: uid('t') };
+      if (String(t.assetId).startsWith('new:')) {
+        const kind = t.assetId.slice(4), a = { id: uid('a'), name: kind, kind, value: 0, liquid: kind !== 'Aset lainnya', updatedAt: today(), note: '', history: [] };
+        data.assets.push(a); t.assetId = a.id;
+      }
+      if (t.type === 'adjustment') { const diff = d.amount - wallet(d.walletId).balance; if (!diff) { msg = `Saldo ${wName(d.walletId)} sudah ${rp(d.amount)}.`; } else t.amount = diff; }
+      if (!msg) {
+        const err = validateTx(t); if (err) throw new Error(err);
+        const c = cleanTx(t); applyTx(c, 1); data.transactions.unshift(c);
+        data.aiContext.lastTxIds = [c.id, ...(data.aiContext.lastTxIds || [])].slice(0, 10);
+        msg = c.type === 'transfer' ? `${rp(c.amount)} dipindah ${wName(c.walletId)} → ${wName(c.toWalletId)}.` : c.type === 'adjustment' ? `Saldo ${wName(c.walletId)} disesuaikan jadi ${rp(wallet(c.walletId).balance)}.` : `${TYPE_LABEL[c.type]} ${rp(c.amount)} (${c.name}) tercatat. Saldo ${wName(c.walletId)}: ${rp(wallet(c.walletId).balance)}.`;
+      }
+    } else if (d.kind === 'update') {
+      const i = data.transactions.findIndex(x => x.id === d.txId); if (i < 0) throw new Error('Transaksi tidak ditemukan');
+      applyTx(data.transactions[i], -1);
+      const merged = { ...data.transactions[i], ...d.patch }, err = validateTx(merged); if (err) throw new Error(err);
+      const c = cleanTx(merged); applyTx(c, 1); data.transactions[i] = c;
+      msg = `“${c.name}” diperbarui menjadi ${rp(c.amount)}. Saldo ${wName(c.walletId)}: ${rp(wallet(c.walletId).balance)}.`;
+    } else if (d.kind === 'delete') {
+      const i = data.transactions.findIndex(x => x.id === d.txId); if (i < 0) throw new Error('Transaksi tidak ditemukan');
+      const t = data.transactions[i]; applyTx(t, -1); data.transactions.splice(i, 1); msg = `“${t.name}” ${rp(t.amount)} dihapus dan saldo dikembalikan.`;
+    } else if (d.kind === 'wallet') {
+      if (activeWallets().some(w => w.name.toLowerCase() === d.name.toLowerCase())) throw new Error('Dompet dengan nama itu sudah ada');
+      const w = { id: uid('w'), name: d.name, type: d.wtype, balance: 0 }; data.wallets.push(w);
+      if (d.balance) { const c = cleanTx({ type: 'adjustment', amount: d.balance, walletId: w.id, date: today(), name: 'Saldo awal' }); applyTx(c, 1); data.transactions.unshift(c); }
+      msg = `Dompet ${d.name} dibuat.`;
+    } else if (d.kind === 'budget') {
+      d.items.forEach(i => { const b = data.budgets.find(x => x.category === i.category); if (b) b.limit = i.limit; else data.budgets.push({ id: uid('b'), category: i.category, limit: i.limit }); });
+      msg = `${d.items.length} anggaran disimpan.`;
+    } else if (d.kind === 'goal') {
+      data.goals.unshift({ id: uid('g'), title: d.title, emoji: '🎯', target: d.target, current: 0, deadline: d.deadline || '', targetDate: d.deadline ? fmtDate(d.deadline, true) : '', history: [] });
+      msg = `Target “${d.title}” dibuat.`;
+    } else if (d.kind === 'goal_move') {
+      const g = goal(d.goalId); if (!g) throw new Error('Target tidak ditemukan');
+      if (g.current + d.amount < 0) throw new Error('Saldo target tidak mencukupi');
+      g.current += d.amount; g.history.unshift({ id: uid('h'), date: today(), amount: d.amount });
+      msg = `Tabungan “${g.title}” sekarang ${rp(g.current)} dari ${rp(g.target)}.`;
+    } else if (d.kind === 'asset') {
+      if (d.assetId) setAssetValue(asset(d.assetId), d.value);
+      else data.assets.push({ id: uid('a'), name: d.name, kind: d.akind, value: d.value, liquid: d.akind !== 'Aset lainnya', updatedAt: today(), note: '', history: [{ date: today(), prev: 0, value: d.value }] });
+      msg = `Aset diperbarui. Kekayaan bersih: ${rp(netWorth())}.`;
+    } else if (d.kind === 'debt') {
+      data.debts.push({ id: uid('u'), name: d.name, amount: d.amount, monthlyPayment: 0, note: '' }); msg = `Utang dicatat. Kekayaan bersih: ${rp(netWorth())}.`;
+    }
+    data.pendingDrafts = data.pendingDrafts.filter(x => x.id !== id);
+    return msg;
+  });
+}
+
+/* =====================================================================
+   7. ANALISIS (semua angka berasal dari data aplikasi)
+   ===================================================================== */
+function periodFrom(s, fallback = 'month') {
+  if (/bulan (lalu|kemarin|sebelumnya)/.test(s) && !/banding|dibanding/.test(s)) return 'lastmonth';
+  if (/minggu (lalu|kemarin)/.test(s)) return 'lastweek';
+  if (/minggu ini|pekan ini|mingguan|seminggu/.test(s)) return 'week';
+  if (/bulan ini|bulanan|sebulan/.test(s)) return 'month';
+  if (/3 bulan|tiga bulan/.test(s)) return '3m';
+  if (/6 bulan|enam bulan|semester/.test(s)) return '6m';
+  if (/setahun|tahun ini|1 tahun/.test(s)) return '1y';
+  if (/hari ini|harian/.test(s)) return 'today';
+  if (/\bkemarin\b/.test(s)) return 'yesterday';
+  const i = MONTHS.findIndex(m => new RegExp(`\\b${m.toLowerCase()}\\b`).test(s));
+  if (i >= 0) { let y = +today().slice(0, 4); if (i > parseISO(today()).getMonth()) y--; return `${y}-${pad(i + 1)}`; }
+  return fallback;
+}
+function compareText(key, cat) {
+  const r = periodRange(key), a = summarize(r.from, r.to), b = summarize(r.pFrom, r.pTo);
+  const va = cat ? a.byCat[cat] || 0 : a.expense, vb = cat ? b.byCat[cat] || 0 : b.expense;
+  const what = cat ? `pengeluaran ${cat}` : 'total pengeluaran';
+  const prevName = key === 'week' ? 'minggu lalu' : 'bulan lalu';
+  let out = `**${r.label}** (${fmtDate(r.from)}–${fmtDate(r.to > today() ? today() : r.to)}): ${what} **${rp(va)}**\n**Pembanding** (${fmtDate(r.pFrom)}–${fmtDate(r.pTo)}): **${rp(vb)}**`;
+  if (!b.list.length) return out + `\n\nAku belum punya catatan untuk periode ${prevName}, jadi belum bisa menyimpulkan kamu lebih boros atau lebih hemat.`;
+  const diff = va - vb;
+  out += `\n\nSelisih: **${diff >= 0 ? '+' : '-'}${rp(Math.abs(diff))}**${vb ? ` (${diff >= 0 ? '+' : '-'}${pctStr(Math.abs(diff) / vb * 100)})` : ''}. ${diff > 0 ? 'Kamu lebih boros dibanding periode pembanding.' : diff < 0 ? 'Kamu lebih hemat, bagus!' : 'Sama persis.'}`;
+  if (key === 'month') { const full = summarize(r.pFrom.slice(0, 8) + '01', monthEnd(r.pFrom)); const fv = cat ? full.byCat[cat] || 0 : full.expense; out += `\nSebulan penuh bulan lalu: ${rp(fv)}.`; }
+  const list = a.list.filter(t => t.type === 'expense' && (!cat || t.category === cat)).sort((x, y) => y.amount - x.amount).slice(0, 3);
+  if (list.length) out += '\n\nTerbesar:\n' + list.map(t => `• ${t.name} ${rp(t.amount)}`).join('\n');
+  return out;
+}
+function simulate(s) {
+  const am = findAmounts(s); if (!am.length) return null;
+  const per = /(setiap|per|tiap|se)\s?(hari|minggu|bulan)|harian|mingguan|bulanan|sehari|sebulan/.exec(s);
+  const unit = per ? (/hari/.test(per[0]) ? 'hari' : /minggu/.test(per[0]) ? 'minggu' : 'bulan') : null;
+  const days = { hari: 1, minggu: 7, bulan: 30.4 };
+  if (unit && am.length >= 2) {
+    let rate = am.find(a => /(nabung|menabung|sisih\w*|simpan)\D{0,12}$/.test(s.slice(0, a.start))) || am.reduce((x, y) => x.value < y.value ? x : y);
+    const target = am.filter(a => a !== rate).reduce((x, y) => x.value > y.value ? x : y);
+    const n = Math.ceil(target.value / rate.value), end = addDays(today(), Math.ceil(n * days[unit]));
+    let out = `Nabung **${rp(rate.value)} per ${unit}** untuk target **${rp(target.value)}**:\n• ${rp(target.value)} ÷ ${rp(rate.value)} = **${n} ${unit}**${unit === 'hari' ? ` (±${(Math.round(n / 30.4 * 10) / 10).toString().replace('.', ',')} bulan)` : ''}\n• Mulai dari nol, tercapai sekitar **${fmtDate(end, true)}**.`;
+    const g = matchGoal(s);
+    if (g && g.current) out += `\n• Kalau memakai saldo target “${g.title}” (${rp(g.current)}), cukup ${Math.ceil(Math.max(0, target.value - g.current) / rate.value)} ${unit}.`;
+    const cap = avgMonthly('income') - avgMonthly('expense'), needM = rate.value * 30.4 / days[unit];
+    if (cap) out += `\n\nSisa uang rata-ratamu ±${rp(cap)}/bulan, sedangkan rencana ini butuh ±${rp(needM)}/bulan, jadi ${cap >= needM ? 'masih realistis' : 'cukup berat'}.`;
+    out += `\n_Asumsi: belum memakai saldo yang ada, tanpa imbal hasil dan kenaikan harga._`;
+    return out;
+  }
+  const dur = /(dalam|selama)\s+(\d+)\s*(hari|minggu|bulan|tahun)/.exec(s);
+  if (dur) {
+    const n = +dur[2] * (dur[3] === 'hari' ? 1 : dur[3] === 'minggu' ? 7 : dur[3] === 'bulan' ? 30.4 : 365), target = am[0].value;
+    return `Untuk mengumpulkan **${rp(target)}** dalam ${dur[2]} ${dur[3]}:\n• ${rp(Math.ceil(target / n))} per hari\n• ${rp(Math.ceil(target / n * 30.4))} per bulan\n_Dihitung dari nol, tanpa imbal hasil._`;
+  }
+  if (unit && am.length === 1 && dur === null) return `Kalau nabung ${rp(am[0].value)} per ${unit}: sebulan ±${rp(am[0].value * 30.4 / days[unit])}, setahun ±${rp(am[0].value * 365 / days[unit])}.`;
+  return null;
+}
+function safetyText(s, bigExpense) {
+  const am = findAmounts(s), monthly = avgMonthly('expense'), inv = assetTotal(), cash = walletTotal(), liquid = cash + sum(D().assets.filter(a => a.liquid), a => a.value);
+  let out = `Menurut data aplikasi:\n• Saldo semua dompet: **${rp(cash)}**\n• Aset/investasi: **${rp(inv)}**\n• Utang tercatat: ${D().debts.length ? rp(debtTotal()) : 'belum ada data'}\n• Rata-rata pengeluaran: ±${rp(monthly)}/bulan`;
+  const said = am.filter(a => {
+    const before = s.slice(Math.max(0, a.start - 30), a.start);
+    return /(uang|saldo|tabungan|investasi|punya)\D*$/.test(before) && !/(pengeluaran|butuh|biaya)\D*$/.test(before);
+  });
+  for (const a of said) {
+    const isInv = /investasi\D*$/.test(s.slice(Math.max(0, a.start - 20), a.start)), real = isInv ? inv : cash;
+    if (Math.abs(a.value - real) > real * 0.1) out += `\n\nKamu menyebut ${isInv ? 'investasi' : 'uang'} ±${rp(a.value)}, tapi catatan menunjukkan ${rp(real)}. Aku pakai angka catatan. Kalau yang benar angkamu, perbarui di menu Aset.`;
+  }
+  if (monthly <= 0) return out + '\n\nBelum ada catatan pengeluaran, jadi aku belum bisa menilai aman atau tidak.';
+  const cover = liquid / monthly;
+  if (bigExpense) {
+    const rest = liquid - bigExpense, restCash = cash - bigExpense, c2 = rest / monthly;
+    out += `\n\nSetelah pengeluaran besar **${rp(bigExpense)}**:\n• Sisa aset likuid ${rp(rest)} (±${Math.max(0, Math.round(c2 * 10) / 10).toString().replace('.', ',')} bulan pengeluaran)\n• ${restCash >= 0 ? `Bisa dibayar dari dompet, sisa ${rp(restCash)}` : `Dompet kurang ${rp(-restCash)}, perlu mencairkan investasi`}\n\nPenilaian: **${rest < 0 ? 'belum aman' : c2 >= 3 ? 'masih aman' : 'mepet'}**.`;
+  } else out += `\n\nSekarang aset likuidmu cukup untuk ±**${(Math.round(cover * 10) / 10).toString().replace('.', ',')} bulan** pengeluaran (${cover >= 6 ? 'aman' : cover >= 3 ? 'cukup aman' : 'perlu diperkuat'}).`;
+  out += `\n_Asumsi: nilai investasi sesuai pembaruan terakhir dan bisa dicairkan tanpa potongan; pemasukan mendatang tidak dihitung._`;
+  return out;
+}
+/* Mengembalikan {text, chips, ctx} atau null bila bukan pertanyaan yang dikenali */
+function answerQuery(s) {
+  const prev = D().aiContext.lastQuery || {};
+  const cat = findCategory(s), ws = findWallets(s);
+  const res = (kind, text, extra = {}) => ({ text, ctx: { kind, cat, period: extra.period }, chips: extra.chips || [] });
+  const pk = periodFrom(s), R = periodRange(pk), S = summarize(R.from, R.to);
+  const inPeriod = R.label.toLowerCase();
+
+  if (/nabung|menabung|sisih/.test(s) && findAmounts(s).length) { const x = simulate(s); if (x) return res('sim', x); }
+  if (/(dalam|selama) \d+ (hari|minggu|bulan|tahun)/.test(s) && findAmounts(s).length) { const x = simulate(s); if (x) return res('sim', x); }
+  if (/\baman\b|kondisi keuangan|keuangan.*(sehat|bagaimana|oke)|bahaya tidak/.test(s) && !/skor/.test(s)) {
+    const big = /(pengeluaran|biaya|butuh|bayar)\D{0,30}$/; const a = findAmounts(s).find(x => big.test(s.slice(0, x.start)));
+    const wantsBig = /pengeluaran besar|biaya besar|mau (ada )?(pengeluaran|bayar)|bulan depan/.test(s);
+    let text = safetyText(s, a?.value);
+    if (wantsBig && !a) { text += '\n\n**Kira-kira berapa pengeluaran besar itu?** Sebutkan nominalnya, nanti kuhitung ulang.'; D().aiContext.await = { type: 'safety', s }; }
+    return res('safety', text);
+  }
+  if (/(bisa|mampu|sanggup|cukup).*(beli|bayar)|\bbeli\b.*(aman|bisa|cukup)/.test(s) && findAmounts(s).length) {
+    const v = findAmounts(s).at(-1).value, cash = walletTotal(), m = avgMonthly('expense');
+    return res('afford', `Saldo dompet ${rp(cash)} − ${rp(v)} = **${rp(cash - v)}**.\n${cash < v ? 'Saldo dompet belum cukup.' : cash - v < m ? `Cukup, tapi sisanya di bawah pengeluaran sebulan (±${rp(m)}). Sebaiknya tunda atau cicil menabung.` : `Cukup, sisanya masih di atas pengeluaran sebulan (±${rp(m)}).`}`);
+  }
+  if (/skor|health score|seberapa sehat|nilai keuangan/.test(s)) {
+    const h = healthScore();
+    return res('health', `${h.score === null ? '**Skor belum bisa dihitung**, datanya belum cukup.' : `Skor kesehatan finansial: **${h.score}/100** (${h.label}, penilaian ${h.confidence}).`}\n\n` + h.parts.map(p => `• ${p.label}: ${p.score === null ? '–' : Math.round(p.score * 100)} — ${p.reason}`).join('\n'));
+  }
+  if (/banding|dibanding|lebih (boros|hemat)|\bvs\b|(naik|turun) (tidak|dari)|terlalu boros/.test(s)) {
+    const key = /minggu/.test(s) ? 'week' : 'month';
+    return res('compare', compareText(key, cat), { period: key });
+  }
+  if (/kekayaan|net ?worth|harta/.test(s)) return res('networth', `Kekayaan bersih: **${rp(netWorth())}**\n• Dompet: ${rp(walletTotal())}\n• Aset/investasi: ${rp(assetTotal())}\n• Utang: ${D().debts.length ? '-' + rp(debtTotal()) : 'belum ada data'}`);
+  if (/(dompet|rekening|wallet).*(paling (besar|banyak)|terbesar|terbanyak)|(paling (besar|banyak)|terbesar).*(dompet|rekening|wallet)/.test(s)) {
+    const w = [...activeWallets()].sort((a, b) => b.balance - a.balance);
+    return res('biggest', w.length ? `Saldo paling besar ada di **${w[0].name}**: **${rp(w[0].balance)}**.\n\n` + w.slice(1).map(x => `• ${x.name}: ${rp(x.balance)}`).join('\n') : 'Belum ada dompet.');
+  }
+  if (/(bisa|boleh) (aku |saya )?(di)?(pakai|pake|gunakan|belanjakan)|uang (yang )?(bisa|boleh) (di)?(pakai|gunakan)|jatah|uang jajan/.test(s)) {
+    const t = summarize(today(), today()), left = D().dailyBudgetBase - t.expense, bl = sum(budgetStatus(), b => Math.max(0, b.left));
+    return res('available', `Uang di semua dompet: **${rp(walletTotal())}**.\nSisa anggaran yang belum terpakai bulan ini: ${rp(bl)}. Kalau itu disisihkan, yang bebas dipakai **${rp(Math.max(0, walletTotal() - bl))}**.${D().dailyBudgetBase ? `\nSisa jatah harian: **${rp(Math.max(0, left))}** dari ${rp(D().dailyBudgetBase)}.` : ''}\n_Investasi tidak dihitung sebagai uang siap pakai._`);
+  }
+  if (/rata-?rata|per hari.*berapa/.test(s)) {
+    const k = periodFrom(s.replace(/harian|per hari/g, '')), A = periodRange(k), y = summarize(A.from, A.to), n = elapsedDays(A.from, A.to);
+    return res('avg', `Rata-rata pengeluaran harian ${A.label.toLowerCase()}: **${rp(y.expense / n)}** (${rp(y.expense)} ÷ ${n} hari).`, { period: k });
+  }
+  if (/rasio|persen(tase)? (tabungan|nabung|menabung)|tabungan.*persen/.test(s)) return res('ratio', S.ratio === null ? `Belum ada pemasukan ${inPeriod}, jadi rasio tabungan belum bisa dihitung.` : `Rasio tabungan ${inPeriod}: **${pctStr(S.ratio)}**\n(${rp(S.income)} − ${rp(S.expense)}) ÷ ${rp(S.income)}`, { period: pk });
+  if (/(bisa|kemampuan|sanggup).*(nabung|menabung)|nabung berapa/.test(s)) { const i = avgMonthly('income'), e = avgMonthly('expense'); return res('capacity', `Rata-rata 90 hari terakhir: masuk ${rp(i)}, keluar ${rp(e)} per bulan.\nKemampuan menabung: **±${rp(Math.max(0, i - e))}/bulan**. Saran aman: sisihkan ${rp(Math.max(0, i - e) * 0.8)} di awal bulan.`); }
+  if (/target|goal|tabungan.*(kapan|tercapai|lama)|kapan.*(tercapai|terkumpul)/.test(s)) {
+    const g = matchGoal(s), list = g ? [g] : D().goals;
+    if (!list.length) return res('goal', 'Belum ada target tabungan. Coba: “buat target liburan 5 juta Juni 2027”.');
+    return res('goal', list.map(x => { const i = goalInfo(x); return `**${x.title}**: ${rp(x.current)} / ${rp(x.target)} (${pctStr(i.pct)})\n` + (i.remain === 0 ? '• Sudah tercapai 🎉' : `• Kurang ${rp(i.remain)}${i.eta ? `\n• Dengan ${i.basis} ±${rp(i.rate)}/bulan: sekitar ${fmtDate(i.eta, true)}` : '\n• Estimasi waktu muncul setelah minimal 2 kali setoran'}${i.need !== null ? `\n• Agar sesuai tenggat ${fmtDate(x.deadline, true)}: ±${rp(i.need)}/bulan` : ''}`); }).join('\n\n'));
+  }
+  if (/anggaran|budget/.test(s)) {
+    const b = budgetStatus();
+    return res('budget', b.length ? 'Anggaran bulan ini:\n' + b.map(x => `• ${x.category}: ${rp(x.used)} / ${rp(x.limit)} (${Math.round(x.pct)}%) ${x.state === 'over' ? '🔴 terlampaui' : x.state === 'warn' ? '🟡 hampir habis' : '🟢'}`).join('\n') : 'Belum ada anggaran. Bilang “buatkan anggaran otomatis” dan aku susun dari riwayatmu.');
+  }
+  if (/berulang|rutin|langganan apa/.test(s)) { const r = recurring(); return res('recurring', r.length ? 'Transaksi berulang:\n' + r.map(x => `• ${x.name}: ±${rp(x.avg)} (${x.count}×, terakhir ${fmtDate(x.last)})`).join('\n') : 'Belum terdeteksi. Aku butuh transaksi bernama sama minimal di 2 bulan berbeda atau 3 kali.'); }
+  if (/tidak wajar|aneh|janggal|anomali|mencurigakan/.test(s)) { const a = anomalies(); return res('anomaly', a.length ? 'Pengeluaran yang jauh di atas kebiasaan (45 hari terakhir):\n' + a.slice(0, 5).map(x => `• ${x.t.name} ${rp(x.t.amount)} (${fmtDate(x.t.date)}), ${Math.round(x.factor)}× nilai tengah ${x.basis}`).join('\n') : 'Tidak ada pengeluaran yang terlihat tidak wajar.'); }
+  if (/hemat|saran|tips|rekomendasi|kurangi|boros di mana/.test(s)) {
+    const tips = [], b = budgetStatus().filter(x => x.state !== 'ok');
+    b.forEach(x => tips.push(`Anggaran ${x.category} sudah ${Math.round(x.pct)}%. ${x.left > 0 ? `Sisa ${rp(x.left)} sampai akhir bulan.` : 'Tahan dulu pos ini.'}`));
+    S.cats.filter(([c]) => catMeta(c).group === 'keinginan').slice(0, 2).forEach(([c, v]) => tips.push(`Pos keinginan “${c}” ${rp(v)}. Potong 20% = hemat ${rp(v * 0.2)}.`));
+    recurring().filter(x => x.type === 'expense').slice(0, 2).forEach(x => tips.push(`Cek biaya rutin ${x.name} (±${rp(x.avg)}), masih terpakai?`));
+    return res('advice', tips.length ? 'Saran dari datamu:\n' + tips.map(t => '• ' + t).join('\n') : 'Belum cukup data pengeluaran bulan ini untuk memberi saran.');
+  }
+  if (/ringkas|rangkum|laporan|rekap|summary/.test(s)) {
+    return res('summary', `**Ringkasan ${inPeriod}**\n• Pemasukan: ${rp(S.income)}\n• Pengeluaran: ${rp(S.expense)}\n• Selisih: ${rp(S.saved)}${S.ratio !== null ? ` (${pctStr(S.ratio)})` : ''}\n• Transaksi: ${S.list.length}` + (S.cats.length ? '\n\nPos terbesar:\n' + S.cats.slice(0, 3).map(([c, v]) => `• ${c}: ${rp(v)}`).join('\n') : ''), { period: pk });
+  }
+  if (/terbesar|paling (besar|banyak|boros)|habis (ke|di) mana|ke mana (saja )?uang/.test(s)) {
+    if (!S.cats.length) return res('top', `Belum ada pengeluaran ${inPeriod}.`, { period: pk });
+    const big = S.list.filter(t => t.type === 'expense').sort((a, b) => b.amount - a.amount)[0];
+    return res('top', `Kategori terbesar ${inPeriod}: **${S.cats[0][0]} ${rp(S.cats[0][1])}** (${pctStr(S.cats[0][1] / S.expense * 100)}).\nTransaksi terbesar: ${big.name} ${rp(big.amount)} (${fmtDate(big.date)}).\n\n` + S.cats.slice(1, 5).map(([c, v]) => `• ${c}: ${rp(v)}`).join('\n'), { period: pk });
+  }
+  if (/saldo|sisa uang|berapa uang|uang(ku| aku| saya)? (ada |tinggal |sisa )?berapa/.test(s)) {
+    if (ws.length) return res('balance', ws.map(w => `Saldo ${wName(w.id)}: **${rp(wallet(w.id).balance)}**`).join('\n'));
+    return res('balance', `Total saldo semua dompet: **${rp(walletTotal())}**\n` + activeWallets().map(w => `• ${w.name}: ${rp(w.balance)}`).join('\n'));
+  }
+  if (/utang|hutang|cicilan/.test(s) && /berapa|apa|daftar/.test(s)) return res('debt', D().debts.length ? D().debts.map(x => `• ${x.name}: ${rp(x.amount)}${x.monthlyPayment ? ` (cicilan ${rp(x.monthlyPayment)}/bln)` : ''}`).join('\n') : 'Belum ada data utang.');
+  const hist = /kapan|riwayat|transaksi apa|apa saja|terakhir|daftar/.test(s);
+  if (hist) {
+    const words = s.replace(/\b(kapan|terakhir|aku|saya|beli|bayar|riwayat|transaksi|apa|saja|aja|daftar|lihat|tampilkan|cek|bulan|minggu|hari|ini|lalu|kemarin|yang|untuk|buat|dong)\b|[?!.]/g, ' ').trim().split(/\s+/).filter(w => w.length > 2);
+    const all = words.length ? D().transactions : S.list;
+    const list = all.filter(t => !words.length || words.some(w => (t.name + ' ' + t.category).toLowerCase().includes(w))).sort((a, b) => b.date.localeCompare(a.date));
+    return res('history', list.length ? `${list.length} transaksi ditemukan:\n` + list.slice(0, 8).map(t => `• ${fmtDate(t.date)} — ${t.name} ${rp(t.amount)}`).join('\n') : 'Tidak ada transaksi yang cocok.', { period: pk });
+  }
+  if (/pemasukan|penghasilan|uang masuk/.test(s)) return res('income', `Pemasukan ${inPeriod}: **${rp(S.income)}**.`, { period: pk });
+  if (/pengeluaran|keluar|habis|boros|jajan|belanja/.test(s) || (cat && /berapa/.test(s))) {
+    const v = cat ? S.byCat[cat] || 0 : S.expense;
+    return res('expense', `${cat ? 'Pengeluaran ' + cat : 'Total pengeluaran'} ${inPeriod}: **${rp(v)}**${cat && S.expense ? ` (${pctStr(v / S.expense * 100)} dari total)` : ''}.`, { period: pk });
+  }
+  /* pertanyaan lanjutan: "kalau bulan lalu?" */
+  if (prev.kind && /^ *(kalau |terus |lalu )?(yang )?(untuk )?(bulan|minggu|hari|kemarin|januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember)/.test(s)) {
+    const x = periodRange(pk), y = summarize(x.from, x.to), c = prev.cat;
+    const v = prev.kind === 'income' ? y.income : c ? y.byCat[c] || 0 : y.expense;
+    return { text: `${prev.kind === 'income' ? 'Pemasukan' : c ? 'Pengeluaran ' + c : 'Pengeluaran'} ${x.label.toLowerCase()}: **${rp(v)}**.`, ctx: { ...prev, period: pk }, chips: [] };
+  }
+  return null;
+}
+
+/* =====================================================================
+   8. INTENT + KONTEKS PERCAKAPAN
+   interpret() tidak mengubah data; hasilnya sebuah rencana.
+   ===================================================================== */
+const pending = () => D().pendingDrafts;
+const isQuestion = s => /\?|\b(berapa|apa|apakah|mana|kapan|bagaimana|aman|bandingkan|banding|dibanding\w*|ringkas\w*|rangkum\w*|rekap|laporan|analisa|analisis|saran|tips|rekomendasi|hitung\w*|kalau|seandainya|cek|lihat|tampilkan|skor|berulang|rutin|tidak wajar|menurutmu|bisa tidak|boros)\b/.test(s);
+function findTargetTx(s, oldAmount) {
+  const last = (D().aiContext.lastTxIds || []).map(id => D().transactions.find(t => t.id === id)).filter(Boolean);
+  const all = [...D().transactions].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0) || b.date.localeCompare(a.date));
+  const words = s.replace(/\b(hapus|delete|buang|batalin|transaksi|yang|tadi|barusan|terakhir|itu|ini|ubah|ganti|salah|bukan|tapi|jadi|ternyata|harusnya|kemarin|dong|ya|eh|aku|saya|nominal\w*|harga\w*|dompet\w*|kategori\w*|tanggal\w*|pake|pakai)\b|\d+\S*/g, ' ').split(/[^a-z]+/).filter(w => w.length > 2);
+  const hit = list => list.find(t => (!oldAmount || t.amount === oldAmount) && (!words.length || words.some(w => t.name.toLowerCase().includes(w))));
+  if (oldAmount) return hit(last) || hit(all) || last.find(t => t.amount === oldAmount) || all.find(t => t.amount === oldAmount);
+  return hit(last) || (words.length ? hit(all) : null) || last[0] || (/terakhir|tadi|barusan/.test(s) ? all[0] : null);
+}
+function planCorrection(s) {
+  const am = findAmounts(s), ws = findWallets(s), dt = findDate(s.replace(/\btadi\b/g, ''));
+  let oldV = null, newV = null;
+  const bk = s.match(/bukan /);
+  if (am.length >= 2) { const i = bk ? am.findIndex(a => a.start >= bk.index) : 0; oldV = am[Math.max(0, i)].value; newV = am.find(a => a.value !== oldV)?.value; }
+  else if (am.length === 1) newV = am[0].value;
+  const patch = {};
+  if (newV) patch.amount = newV;
+  const toW = [...ws].reverse().find(w => !bk || !/bukan *$/.test(s.slice(0, w.start)));
+  if (toW) patch.walletId = toW.id;
+  if (dt.date && /tanggal|kemarin|hari/.test(s)) patch.date = dt.date;
+  if (/kategori|masuk(nya)? ke|harusnya/.test(s) && !toW) { const c = findCategory(s); if (c) patch.category = c; }
+  const q = pending().filter(d => d.kind === 'tx');
+  if (q.length) {
+    const d = q.find(x => oldV && x.amount === oldV) || q.at(-1);
+    if (!oldV || d.amount === oldV || !D().transactions.some(t => t.amount === oldV)) {
+      if (!Object.keys(patch).length) { const nm = s.match(/(?:tapi|jadi|harusnya) ([a-z ]+)/); if (nm) { patch.name = nm[1].trim(); patch.category = categorize(nm[1], d.type).category; } }
+      if (!Object.keys(patch).length) return { kind: 'correction', reply: 'Bagian mana yang mau diubah: nominal, dompet, kategori, atau tanggal?' };
+      return { kind: 'correction', local: true, apply: () => Object.assign(d, patch), reply: () => `Sudah kuperbaiki drafnya: ${describeDraft(d)}. Simpan?`, chips: ['Iya, simpan', 'Batal'] };
+    }
+  }
+  const t = findTargetTx(s, oldV);
+  if (!t) return { kind: 'correction', reply: 'Aku belum menemukan transaksi yang dimaksud. Sebutkan nama atau nominalnya, ya.' };
+  if (!Object.keys(patch).length) return { kind: 'correction', reply: `Mau ubah apa dari “${t.name}” ${rp(t.amount)}? (nominal, dompet, kategori, atau tanggal)` };
+  const d = { kind: 'update', id: uid('d'), txId: t.id, patch };
+  return { kind: 'correction', drafts: [d], reply: `Oke, aku temukan transaksinya. ${describeDraft(d)}. Konfirmasi?`, chips: ['Iya, ubah', 'Batal'] };
+}
+function planManage(s) {
+  const am = findAmounts(s), v = am[0]?.value;
+  const one = (d, reply) => ({ kind: 'manage', drafts: [d], reply: reply || `${describeDraft(d)}. Konfirmasi?`, chips: ['Iya', 'Batal'] });
+  if (/(buatkan|buat|bikin|susun|rekomendasikan).*(anggaran|budget).*(otomatis|riwayat|pola|kebiasaan|data)|(anggaran|budget) otomatis|^ *(tolong )?(buatkan|bikinin|susunkan) (aku |saya )?(anggaran|budget)( bulanan| dong| ya)* *$/.test(s)) {
+    const items = suggestBudgets();
+    if (!items.length) return { kind: 'manage', reply: 'Belum cukup riwayat pengeluaran untuk menyusun anggaran. Catat beberapa transaksi dulu.' };
+    return one({ kind: 'budget', id: uid('d'), items: items.map(({ category, limit }) => ({ category, limit })) }, 'Ini usulan anggaran dari rata-rata pengeluaranmu (pos keinginan dipangkas 10%, kebutuhan diberi ruang 5%):\n' + items.map(i => `• ${i.category}: ${rp(i.limit)} (rata-rata ${rp(i.avg)})`).join('\n') + '\n\nPakai anggaran ini?');
+  }
+  if (/(anggaran|budget|batas)/.test(s) && /(buat|bikin|set|atur|pasang|tambah|ubah|ganti)/.test(s) && v) {
+    const c = findCategory(s.replace(/anggaran|budget/g, ''));
+    if (!c) return { kind: 'manage', reply: `Anggaran ${rp(v)} untuk kategori apa?`, await: { type: 'budgetCat', value: v }, chips: ['Makanan & Jajan', 'Transportasi', 'Belanja Online', 'Hangout'] };
+    return one({ kind: 'budget', id: uid('d'), items: [{ category: c, limit: v }] });
+  }
+  if (/(buat|bikin|tambah)\w* (dompet|rekening|wallet)/.test(s)) {
+    const name = s.replace(/.*?(dompet|rekening|wallet)( baru)?( bernama| nama)?/, '').split(/\bsaldo|\bdengan|\bisi|\d/)[0].trim();
+    if (!name) return { kind: 'manage', reply: 'Nama dompetnya apa? Contoh: “tambah dompet GoPay saldo 50 ribu”.' };
+    const nice = name.replace(/\b\w/g, c => c.toUpperCase());
+    return one({ kind: 'wallet', id: uid('d'), name: nice.length <= 4 ? nice.toUpperCase() : nice, wtype: /gopay|ovo|dana|pay|linkaja/.test(name) ? 'E-Wallet' : /cash|tunai|celengan/.test(name) ? 'Tunai' : 'Bank', balance: v || 0 });
+  }
+  if (/(buat|bikin|tambah)\w* (target|goal)|(target|goal) baru|aku (mau|ingin|pengen) (nabung|menabung) (buat|untuk)/.test(s) && v) {
+    let title = s.replace(/.*?(target|goal|nabung buat|nabung untuk|menabung untuk|menabung buat)( baru| tabungan)*/, '').replace(new RegExp(`(rp ?)?\\d[\\d.,]*\\s*(juta|jt|ribu|rb|k)?|\\b(sebesar|senilai|target|dalam \\d+ \\w+|sampai|sebelum|deadline|(${MONTH_RX})( \\d{4})?|\\d{4}|tahun depan|untuk|buat)\\b`, 'g'), ' ').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim() || 'Target tabungan';
+    title = title[0].toUpperCase() + title.slice(1);
+    let deadline = ''; const dur = s.match(/dalam (\d+) (bulan|tahun|hari)/), mm = s.match(new RegExp(`(\\d{1,2} )?\\b(${MONTH_RX}) (\\d{4})`));
+    if (dur) deadline = dur[2] === 'hari' ? addDays(today(), +dur[1]) : addMonths(today(), +dur[1] * (dur[2] === 'tahun' ? 12 : 1));
+    else if (mm) deadline = parseIndoDate(`${mm[1] || ''}${mm[2].slice(0, 3)} ${mm[3]}`);
+    return one({ kind: 'goal', id: uid('d'), title, target: v, deadline });
+  }
+  const g = matchGoal(s);
+  if (/\b(nabung|menabung|tambah(in)?|setor|sisih\w*)\b/.test(s) && /\b(tabungan|target|goal|nabung|menabung|celengan|sisih\w*|dana darurat)\b/.test(s) && v && !ASSET_RX.test(s) && !isQuestion(s)) {
+    if (g) return one({ kind: 'goal_move', id: uid('d'), goalId: g.id, amount: v });
+    if (D().goals.length) return { kind: 'manage', reply: `Nabung ${rp(v)} ke target yang mana?`, await: { type: 'goalPick', value: v }, chips: D().goals.map(x => x.title).slice(0, 5) };
+    return { kind: 'manage', reply: 'Kamu belum punya target tabungan. Buat dulu, misalnya: “buat target dana darurat 10 juta”.' };
+  }
+  if (/\b(tarik|ambil|kurangi|pakai|pake)\b.*\b(tabungan|target|goal)\b/.test(s) && v && g) return one({ kind: 'goal_move', id: uid('d'), goalId: g.id, amount: -v });
+  if (/(nilai|harga|update|perbarui|sekarang|jadi)/.test(s) && (ASSET_RX.test(s) || matchAsset(s)) && v && !/\b(beli|jual|cair\w*|tarik|dari|pake|pakai)\b/.test(s)) {
+    const a = matchAsset(s);
+    if (a) return one({ kind: 'asset', id: uid('d'), assetId: a.id, value: v });
+  }
+  if (/(tambah|punya|catat)\w* (aset|investasi)/.test(s) && v && !/\b(beli|dari|pake|pakai)\b/.test(s)) {
+    const m = s.match(ASSET_RX), kind = m ? assetKind(m[1]) : 'Aset lainnya';
+    return one({ kind: 'asset', id: uid('d'), name: kind, akind: kind, value: v });
+  }
+  if (/(catat|tambah|punya|ada) (utang|hutang)|aku (utang|hutang|ngutang|minjem|pinjam)/.test(s) && v) {
+    const m = s.match(/(?:utang|hutang|ngutang|minjem|pinjam)\w* (?:ke|sama|dari) (\w+)/);
+    return one({ kind: 'debt', id: uid('d'), name: m ? 'Utang ke ' + m[1] : 'Utang', amount: v });
+  }
+  return null;
+}
+function fillSlots(d, s) {
+  const miss = missingSlots(d), ws = findWallets(s), am = findAmounts(s);
+  let changed = false; const set = (k, v) => { d[k] = v; changed = true; };
+  if (d.type === 'transfer' && /ke orang lain|orang lain|ke (teman|mama|papa|ibu|ayah)/.test(s) && !ws.some(w => w.prep === 'ke')) {
+    set('type', 'expense'); d.toWalletId = ''; const c = categorize(s, 'expense'); d.category = c.category; d.name = 'Transfer ' + (s.match(PERSON_RX)?.[0]?.trim() || 'ke orang lain');
+  }
+  if (miss.includes('type')) {
+    if (/pengeluaran|keluar|bayar|beli|belanja/.test(s)) { set('type', 'expense'); d.category = categorize(s + d.name, 'expense').category; }
+    else if (/pemasukan|masuk|dapat|terima/.test(s)) { set('type', 'income'); d.category = categorize(s + d.name, 'income').category; }
+    else if (/transfer|pindah/.test(s)) set('type', 'transfer');
+  }
+  if (d.type === 'transfer') {
+    const from = ws.find(w => w.prep === 'dari'), to = ws.find(w => w.prep === 'ke');
+    if (from) set('walletId', from.id); if (to) set('toWalletId', to.id);
+    const rest = ws.filter(w => w !== from && w !== to);
+    for (const w of rest) { if (!wallet(d.walletId)) set('walletId', w.id); else if (!wallet(d.toWalletId) && w.id !== d.walletId) set('toWalletId', w.id); }
+  } else if (ws.length) set('walletId', ws[0].id);
+  if (am.length && miss.includes('amount')) set('amount', am[0].value);
+  else if (miss.includes('amount')) { const n = s.trim().match(/^\d+$/); if (n) set('amount', +n[0] < 1000 ? +n[0] * 1000 : +n[0]); }
+  if (miss.includes('assetId')) { const a = matchAsset(s); if (a) set('assetId', a.id); }
+  return changed;
+}
+function interpret(text) {
+  const s = wordsToDigits(normalize(text)), bare = s.trim().replace(/[.!,]+$/, '');
+  const q = pending(), last = q.at(-1), aw = D().aiContext.await;
+  const am = findAmounts(s);
+  const yes = /^(iya|iy|ya|yaa+|yes|yup|oke|okee?|ok|sip|siap|betul|benar|bener|simpan|catat|lanjut|gas+|boleh|setuju|konfirmasi|hapus saja)\b/.test(bare);
+  if (/^(batal(kan|in)?( saja| semua)?|tidak jadi|tidak usah|jangan|cancel|skip|tidak)( dong| ya| deh)?$/.test(bare) && (q.length || aw))
+    return { kind: 'cancel', local: true, apply: () => { const ids = D().aiContext.lastPlanIds || []; const rm = q.filter(d => ids.includes(d.id)); D().pendingDrafts = rm.length && !/semua/.test(bare) ? q.filter(d => !ids.includes(d.id)) : /semua/.test(bare) ? [] : q.slice(0, -1); D().aiContext.await = null; }, reply: 'Oke, dibatalkan. Tidak ada data yang diubah.' };
+  if (aw && !isQuestion(s)) {
+    if (aw.type === 'safety' && am.length) return { kind: 'query', local: true, apply: () => { D().aiContext.await = null; }, reply: safetyText(aw.s, am[0].value) };
+    if (aw.type === 'budgetCat') { const c = findCategory(s); if (c) { const d = { kind: 'budget', id: uid('d'), items: [{ category: c, limit: aw.value }] }; return { kind: 'manage', local: true, apply: () => { D().aiContext.await = null; }, drafts: [d], reply: `${describeDraft(d)}. Konfirmasi?`, chips: ['Iya', 'Batal'] }; } }
+    if (aw.type === 'goalPick') { const g = matchGoal(s); if (g) { const d = { kind: 'goal_move', id: uid('d'), goalId: g.id, amount: aw.value }; return { kind: 'manage', local: true, apply: () => { D().aiContext.await = null; }, drafts: [d], reply: `${describeDraft(d)}. Konfirmasi?`, chips: ['Iya', 'Batal'] }; } }
+  }
+  const correcting = /\b(salah|bukan|ralat|koreksi|harusnya|seharusnya|revisi|ganti|ubah|edit)\b/.test(s) && !/anggaran|budget|target|goal|nilai aset/.test(s) && !isQuestion(s);
+  if (correcting && !(q.length && yes)) return { local: false, ...planCorrection(s) };
+  if (/\b(hapus|delete|buang)\b|batalin transaksi/.test(s) && !yes) {
+    if (/semua|seluruh/.test(s)) return { kind: 'delete', local: true, reply: 'Demi keamanan datamu, aku tidak menghapus banyak transaksi sekaligus. Hapus satu per satu, atau pakai menu Transaksi.' };
+    const t = findTargetTx(s, am[0]?.value);
+    if (!t) return { kind: 'delete', local: true, reply: 'Transaksi mana yang mau dihapus? Sebutkan nama atau nominalnya.' };
+    const d = { kind: 'delete', id: uid('d'), txId: t.id };
+    return { kind: 'delete', local: true, drafts: [d], reply: `Yakin? ${describeDraft(d)}`, chips: ['Iya, hapus', 'Batal'] };
+  }
+  /* jawaban untuk draf yang menunggu: "iya pakai cash", "dari blu ke shopeepay" */
+  const open = q.filter(d => missingSlots(d).length);
+  const shortReply = bare.split(' ').length <= 8 && !isQuestion(s);
+  if (q.length && shortReply && (yes || open.length) && !(am.length && (!open.length || !missingSlots(open[0]).includes('amount')))) {
+    const test = open.map(d => ({ ...d }));
+    let any = false; test.forEach(d => { if (fillSlots(d, s)) any = true; });
+    const verbs = /\b(beli|makan|jajan|bayar parkir|gaji)\b/.test(s);
+    if (!verbs && (any || yes)) return {
+      kind: 'answer', local: true,
+      apply: () => { open.forEach(d => fillSlots(d, s)); },
+      execute: yes ? () => pending().filter(d => !missingSlots(d).length && (D().aiContext.lastPlanIds || pending().map(x => x.id)).includes(d.id)).map(d => d.id) : null,
+    };
+  }
+  if (!/\bcatat/.test(s)) {
+    const m = planManage(s); if (m) return { local: false, ...m };
+    if (isQuestion(s) || (aw?.type === 'safety')) { const a = answerQuery(s); if (a) return { kind: 'query', reply: a.text, chips: a.chips, ctx: a.ctx }; }
+  } else { const m = planManage(s); if (m) return { local: false, ...m }; }
+  const hasVerb = INCOME_RX.test(s) || EXPENSE_RX.test(s) || /transfer|pindah|top ?up|tarik tunai|nabung|invest|jual|cair/.test(s);
+  if (am.length || (hasVerb && !isQuestion(s))) {
+    const drafts = extractTransactions(s);
+    const unknown = unknownProvider(s);
+    const ready = drafts.filter(d => !missingSlots(d).length), first = drafts.find(d => missingSlots(d).length);
+    let reply, chips = [];
+    const summary = drafts.map(d => '• ' + describeDraft(d)).join('\n');
+    reply = drafts.length > 1 ? `Aku menemukan ${drafts.length} transaksi:\n${summary}` : `Aku menemukan: ${describeDraft(drafts[0])}.`;
+    if (unknown) reply += `\n\nDompet “${unknown.toUpperCase()}” belum terdaftar. Bilang “tambah dompet ${unknown}” atau pilih dompet lain.`;
+    if (first) { const ask = askFor(first); reply += '\n\n' + ask.text; chips = ask.chips; }
+    else { reply += ready.length > 1 ? '\n\nSimpan semuanya?' : '\n\nMau dicatat?'; chips = ['Iya, simpan', 'Batal']; }
+    return { kind: 'record', drafts, reply, chips };
+  }
+  const a = answerQuery(s);
+  if (a) return { kind: 'query', reply: a.text, chips: a.chips, ctx: a.ctx };
+  if (/^(halo|hai|hi|hey|pagi|siang|sore|malam|assalamualaikum)\b/.test(bare)) return { kind: 'chat', reply: `Halo ${D().userName}! Mau catat transaksi atau cek kondisi keuangan?`, chips: ['Ringkasan bulan ini', 'Skor keuanganku', 'Saran hemat'] };
+  if (/makasih|terima kasih|thanks/.test(bare)) return { kind: 'chat', reply: 'Sama-sama! 🙌' };
+  return { kind: 'fallback', reply: 'Aku belum paham maksudnya. Contoh yang bisa kamu ketik:\n• “tadi makan 25rb pakai cash”\n• “pindahin 200rb dari blu ke shopeepay”\n• “bandingkan jajan bulan ini sama bulan lalu”\n• “nabung 30rb tiap hari, kapan dapat 10 juta?”', chips: ['Ringkasan bulan ini', 'Saran hemat'] };
+}
+
+/* =====================================================================
+   9. CLOUDFLARE WORKER PROXY (opsional) + VALIDASI JSON
+   ===================================================================== */
+const AI_PROXY_TIMEOUT_MS = 20000;
+const getAiProxyUrl = () => { try { return (localStorage.getItem(AI_PROXY_STORAGE_KEY) || '').trim().replace(/\/+$/, ''); } catch (e) { return ''; } };
+// Token opsional ditulis di akhir URL: https://...workers.dev#token=xxx
+function proxyRequest(u) {
+  const [url, token] = u.split('#token=');
+  const headers = { 'Content-Type': 'application/json' };
+  if (token) headers['X-SakuAI-Token'] = token;
+  return { url: url.replace(/\/+$/, ''), headers };
+}
+function buildContextSummary(local) {
+  const R = periodRange('month'), s = summarize(R.from, R.to), p = summarize(R.pFrom.slice(0, 8) + '01', monthEnd(R.pFrom)), h = healthScore();
+  return {
+    today: today(), currency: 'IDR', month: today().slice(0, 7), income: s.income, expense: s.expense, saved: s.saved,
+    savingRatio: s.ratio === null ? null : +s.ratio.toFixed(1), topCategory: s.cats[0] ? `${s.cats[0][0]} (${s.cats[0][1]})` : null,
+    wallets: activeWallets().map(w => ({ id: w.id, name: w.name, type: w.type, balance: w.balance })),
+    netWorth: netWorth(), walletTotal: walletTotal(), expenseByCategory: s.byCat,
+    previousMonth: { income: p.income, expense: p.expense, byCategory: p.byCat, hasData: p.list.length > 0 },
+    averageMonthlyExpense: Math.round(avgMonthly('expense')), healthScore: h.score,
+    assets: D().assets.map(a => ({ id: a.id, name: a.name, kind: a.kind, value: a.value, updatedAt: a.updatedAt })),
+    debts: D().debts.map(x => ({ name: x.name, amount: x.amount, monthlyPayment: x.monthlyPayment })),
+    budgets: budgetStatus().map(b => ({ category: b.category, limit: b.limit, used: b.used })),
+    goals: D().goals.map(g => ({ id: g.id, title: g.title, target: g.target, current: g.current, deadline: g.deadline })),
+    recentTransactions: [...D().transactions].sort((a, b) => b.date.localeCompare(a.date) || (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 60).map(t => ({ id: t.id, date: t.date, type: t.type, amount: t.amount, name: t.name, category: t.category, wallet: wName(t.walletId), to: t.toWalletId ? wName(t.toWalletId) : undefined })),
+    categories: Object.keys(CATEGORY_META),
+    pendingDrafts: pending().map(describeDraft),
+    localAnalysis: local?.reply && typeof local.reply === 'string' ? local.reply : null,
+  };
+}
+function walletIdFromName(n) {
+  if (!n) return '';
+  const c = String(n).toLowerCase();
+  return activeWallets().find(w => w.id === n || w.name.toLowerCase() === c)?.id || findWallets(' ke ' + c + ' ')[0]?.id || '';
+}
+/* Semua keluaran model divalidasi. Model hanya boleh MENGUSULKAN; eksekusi tetap butuh konfirmasi. */
+function validateAction(a) {
+  if (!a || typeof a !== 'object') return null;
+  const amt = Math.round(Math.abs(Number(a.amount ?? a.value ?? a.target ?? a.limit) || 0));
+  if (amt > 1e12) return null;
+  const type = String(a.type || '');
+  const tx = D().transactions.find(t => t.id === a.transactionId);
+  const txType = type === 'add_transaction' ? a.transactionType : type;
+  if (['income', 'expense', 'transfer', 'asset_buy', 'asset_sell', 'adjustment'].includes(txType)) {
+    const d = { kind: 'tx', id: uid('d'), type: txType, amount: amt, walletId: walletIdFromName(a.wallet || a.walletId), toWalletId: walletIdFromName(a.toWallet), date: validISO(a.date) ? a.date : today(), time: /^\d\d:\d\d$/.test(a.time) ? a.time : '', assetId: '', category: '', name: String(a.title || a.name || '').slice(0, 60), note: String(a.note || '').slice(0, 200) };
+    if (txType === 'income' || txType === 'expense') { d.category = CATEGORY_META[a.category] && catsFor(txType).includes(a.category) ? a.category : categorize(d.name, txType).category; d.name = d.name || d.category; }
+    else d.name = d.name || TYPE_LABEL[txType];
+    if (txType.startsWith('asset')) { const found = D().assets.find(x => x.id === a.assetId || x.name.toLowerCase() === String(a.asset || '').toLowerCase()) || matchAsset(String(a.asset || d.name).toLowerCase()); d.assetId = found?.id || (txType === 'asset_buy' ? 'new:' + assetKind(String(a.asset || d.name).toLowerCase()) : ''); }
+    return d.amount ? d : null;
+  }
+  if (type === 'update_transaction' && tx) {
+    const patch = {}, c = a.changes || {};
+    if (+c.amount > 0) patch.amount = Math.round(+c.amount);
+    if (walletIdFromName(c.wallet)) patch.walletId = walletIdFromName(c.wallet);
+    if (CATEGORY_META[c.category]) patch.category = c.category;
+    if (validISO(c.date)) patch.date = c.date;
+    if (c.title) patch.name = String(c.title).slice(0, 60);
+    return Object.keys(patch).length ? { kind: 'update', id: uid('d'), txId: tx.id, patch } : null;
+  }
+  if (type === 'delete_transaction' && tx) return { kind: 'delete', id: uid('d'), txId: tx.id };
+  if (type === 'create_budget' && CATEGORY_META[a.category] && amt) return { kind: 'budget', id: uid('d'), items: [{ category: a.category, limit: amt }] };
+  if (type === 'create_goal' && amt && a.title) return { kind: 'goal', id: uid('d'), title: String(a.title).slice(0, 60), target: amt, deadline: validISO(a.date) ? a.date : '' };
+  if ((type === 'goal_deposit' || type === 'goal_withdraw') && amt) { const g = goal(a.goalId) || matchGoal(String(a.title || '').toLowerCase()); return g ? { kind: 'goal_move', id: uid('d'), goalId: g.id, amount: type === 'goal_deposit' ? amt : -amt } : null; }
+  if (type === 'create_wallet' && a.title) return { kind: 'wallet', id: uid('d'), name: String(a.title).slice(0, 30), wtype: WALLET_TYPES.includes(a.walletType) ? a.walletType : 'Bank', balance: amt };
+  if (type === 'update_asset') { const assetName = String(a.asset || a.name || '').toLowerCase(); const x = D().assets.find(y => y.id === a.assetId || (assetName && y.name.toLowerCase() === assetName)); return x && amt ? { kind: 'asset', id: uid('d'), assetId: x.id, value: amt } : null; }
+  return null;
+}
+async function callProxy(prompt, local) {
+  const url = getAiProxyUrl();
+  const controller = new AbortController(), timer = setTimeout(() => controller.abort(), AI_PROXY_TIMEOUT_MS);
+  try {
+    const history = D().chatMessages.slice(-11, -1).map(m => ({ role: m.sender === 'user' ? 'user' : 'assistant', text: m.text.slice(0, 600) }));
+    const req = proxyRequest(url);
+    const res = await fetch(req.url, { method: 'POST', headers: req.headers, signal: controller.signal, body: JSON.stringify({ schemaVersion: 2, prompt, history, contextSummary: buildContextSummary(local) }) });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const j = await res.json();
+    if (!j || typeof j !== 'object') throw new Error('Respons bukan JSON');
+    const hasActions = Array.isArray(j.actions);
+    const actions = hasActions ? j.actions.slice(0, 15).map(validateAction).filter(Boolean) : [];
+    const legacy = !hasActions && Array.isArray(j.drafts) ? j.drafts.slice(0, 15).map(x => validateAction({ ...x, type: x?.type === 'income' ? 'income' : 'expense' })).filter(Boolean) : [];
+    const reply = typeof j.reply === 'string' ? j.reply.trim().slice(0, 3000) : '';
+    if (!reply && !actions.length && !legacy.length) throw new Error('Respons kosong');
+    return { reply, actions, legacy, v2: hasActions };
+  } finally { clearTimeout(timer); }
+}
+
+/* Alur utama percakapan */
+const aiStatus = { busy: false, mode: '' };
+const say = (text, extra = {}) => D().chatMessages.push({ id: uid('m'), sender: 'ai', text, ...extra });
+async function handleChat(raw, onUpdate) {
+  const text = String(raw || '').trim().slice(0, 1000);
+  if (!text || aiStatus.busy) return;
+  aiStatus.busy = true;
+  D().chatMessages.push({ id: uid('m'), sender: 'user', text }); saveData(); onUpdate();
+  try {
+    let plan = interpret(text), source = 'lokal', reply = plan.reply, drafts = plan.drafts || [], chips = plan.chips || [], facts = '';
+    const url = getAiProxyUrl();
+    if (url && navigator.onLine && !plan.local) {
+      try {
+        const r = await callProxy(text, plan);
+        source = 'proxy';
+        const simple = drafts.every(d => d.kind === 'tx' && (d.type === 'income' || d.type === 'expense'));
+        if (plan.kind === 'query') { if (r.reply) { facts = plan.reply; reply = r.reply; } if (r.actions.length) drafts = r.actions; }
+        else if (r.v2) { if (r.actions.length) { drafts = r.actions; reply = r.reply || reply; const miss = drafts.find(d => missingSlots(d).length); chips = miss ? askFor(miss).chips : ['Iya, simpan', 'Batal']; if (miss) reply += '\n\n' + askFor(miss).text; } else if (!drafts.length) reply = r.reply || reply; }
+        else if (r.legacy.length && plan.kind === 'record' && simple && r.legacy.length >= drafts.length) {
+          drafts = r.legacy.map((d, i) => ({ ...d, walletId: plan.drafts[i]?.walletId ? d.walletId || plan.drafts[i].walletId : '' }));
+          reply = drafts.map(d => '• ' + describeDraft(d)).join('\n'); const miss = drafts.find(d => missingSlots(d).length); reply += '\n\n' + (miss ? askFor(miss).text : 'Mau dicatat?'); chips = miss ? askFor(miss).chips : ['Iya, simpan', 'Batal'];
+        } else if (plan.kind === 'fallback' || plan.kind === 'chat') { reply = r.reply || reply; drafts = r.legacy; }
+        else source = 'lokal';
+      } catch (e) { source = 'fallback'; aiStatus.lastError = e.name === 'AbortError' ? 'timeout' : e.message; }
+    }
+    aiStatus.mode = source;
+    if (plan.apply) plan.apply();
+    if (plan.ctx) D().aiContext.lastQuery = plan.ctx;
+    if (plan.kind === 'answer') {
+      const ids = plan.execute ? plan.execute() : [];
+      const done = [];
+      for (const id of ids) { try { done.push(executeDraft(id)); } catch (e) { done.push('⚠️ ' + e.message); } }
+      const miss = pending().find(d => missingSlots(d).length);
+      if (done.length) reply = '✅ ' + done.join('\n✅ ');
+      else if (!miss) reply = 'Lengkap:\n' + pending().map(d => '• ' + describeDraft(d)).join('\n') + '\n\nSimpan?';
+      else reply = '';
+      chips = !done.length && !miss ? ['Iya, simpan', 'Batal'] : [];
+      if (miss) { const a = askFor(miss); reply += (reply ? '\n\n' : '') + a.text; chips = a.chips; }
+    }
+    if (drafts.length) { D().pendingDrafts.push(...drafts); D().aiContext.lastPlanIds = drafts.map(d => d.id); }
+    if (source === 'fallback') reply += `\n\n_AI online tidak merespons (${aiStatus.lastError}), jadi aku jawab dengan mesin lokal._`;
+    say(reply, { chips, facts, source });
+    saveData();
+  } catch (e) {
+    console.error(e); say('Maaf, ada kesalahan saat memproses: ' + e.message + '. Datamu tidak diubah.'); saveData();
+  } finally { aiStatus.busy = false; onUpdate(); }
+}
+/* =====================================================================
+   10. ANTARMUKA
+   ===================================================================== */
+const ICONS = {
+  home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', list: '<path d="M7 4v16M7 4 3 8m4-4 4 4M17 20V4m0 16-4-4m4 4 4-4"/>',
+  pie: '<path d="M11 3a9 9 0 1 0 10 10H11z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>', spark: '<path d="m10 4 1.8 5.2L17 11l-5.2 1.8L10 18l-1.8-5.2L3 11l5.2-1.8zM18 3v4m2-2h-4M18 16v4m2-2h-4"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>', wallet: '<path d="M4 7h15a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h12v3M16 13.5h2"/>',
+  chart: '<path d="M4 20V11m6 9V4m6 16v-7m5 7H3"/>', gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9 7 7m10 10 2.1 2.1M19.100 4.9 17 7M7 17l-2.1 2.1"/>',
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', eyeoff: '<path d="m3 3 18 18M10.600 5.100A10 10 0 0 1 22 12a17 17 0 0 1-2.500 3.400M6.500 6.600C3.600 8.500 2 12 2 12s3.500 7 10 7a10 10 0 0 0 4-.8M9.900 9.900a3 3 0 0 0 4.200 4.200"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>', send: '<path d="M5 12h14m-6-7 7 7-7 7"/>', back: '<path d="m15 5-7 7 7 7"/>', right: '<path d="m9 5 7 7-7 7"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>', check: '<path d="m4 12 5 5L20 6"/>',
+  food: '<path d="M6 3v7a2 2 0 0 0 4 0V3M8 3v18M18 3c-2 1-3 4-3 8h3v10"/>', car: '<path d="M5 17H4v-5l2-6h12l2 6v5h-1M4 12h16M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
+  bag: '<path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/>', users: '<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0 1 13 0M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500a6 6 0 0 1 3.500 5.500"/>',
+  wifi: '<path d="M2 9a15 15 0 0 1 20 0M5.500 12.700a10 10 0 0 1 13 0M9 16.300a5 5 0 0 1 6 0M12 20h.01"/>', phone: '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',
+  receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>', heart: '<path d="M12 20S3 14.500 3 8.500A4.500 4.500 0 0 1 12 6a4.500 4.500 0 0 1 9 2.500C21 14.500 12 20 12 20z"/>',
+  pulse: '<path d="M3 12h4l3-8 4 16 3-8h4"/>', book: '<path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/>', play: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/>',
+  brief: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 12h18"/>', gift: '<path d="M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7S10 3 8 3.500 8 7 12 7zm0 0s2-4 4-3.500S16 7 12 7z"/>',
+  trend: '<path d="m3 17 6-6 4 4 8-8M15 7h6v6"/>', laptop: '<path d="M5 5h14v10H5zM2 19h20"/>', tag: '<path d="M3 3h8l10 10-8 8L3 11zM7.500 7.500h.01"/>', alert: '<path d="m12 3 10 18H2zM12 10v5m0 3h.01"/>', box: '<path d="m12 3 9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8"/>',
+  bank: '<path d="M3 10 12 4l9 6zM5 10v8m5-8v8m4-8v8m5-8v8M3 21h18"/>', swap: '<path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4 4-4-4 4-4"/>', edit: '<path d="M4 20h4L20 8l-4-4L4 16zM14 6l4 4"/>', trash: '<path d="M4 7h16M10 3h4M6 7l1 14h10l1-14M10 11v6m4-6v6"/>', search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+};
+const icon = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS.box}</svg>`;
+const ui = { view: 'home', period: 'month', custom: { from: monthStart(today()), to: today() }, anaTab: 'all', txq: { q: '', type: 'all', cat: 'all', wallet: 'all', period: 'all' }, date: today(), budgetMonth: today().slice(0, 7), charts: {} };
+const $ = s => document.querySelector(s);
+const money = n => D().settings.hideBalance ? 'Rp ••••••' : rp(n);
+const mshort = n => D().settings.hideBalance ? '••' : rpShort(n);
+const empty = (ic, text, btn = '') => `<div class="empty"><div class="ic">${icon(ic)}</div>${text}${btn ? `<div style="margin-top:12px">${btn}</div>` : ''}</div>`;
+const bar = (p, cls = '') => `<div class="bar"><i class="${cls}" style="width:${Math.max(0, Math.min(100, p))}%"></i></div>`;
+const head = (title, sub, right = '', back = false) => `<div class="between">${back ? `<button class="iconbtn" data-act="go" data-v="home" aria-label="Kembali">${icon('back')}</button>` : ''}<div class="grow"><h1>${title}</h1>${sub ? `<p class="mut sm">${sub}</p>` : ''}</div>${right}</div>`;
+const md = t => esc(t).replace(/\*\*([\s\S]*?)\*\*/g, '<strong>$1</strong>').replace(/(^|\n)_(.*?)_(?=\n|$)/g, '$1<em class="mut">$2</em>');
+
+function toast(msg, err) {
+  const el = $('#toast'); el.textContent = msg; el.className = 'show' + (err ? ' err' : '');
+  clearTimeout(toast.t); toast.t = setTimeout(() => el.className = '', 2600);
+}
+function openSheet(title, html) {
+  $('#sheet').innerHTML = `<div class="between" style="margin-bottom:14px"><h2>${title}</h2><button class="iconbtn" data-act="close" aria-label="Tutup">${icon('x')}</button></div>${html}`;
+  $('#modal').classList.add('open');
+}
+const closeSheet = () => { $('#modal').classList.remove('open'); $('#sheet').innerHTML = ''; ui.confirm = null; ui.submit = null; };
+function confirmSheet(title, text, yesLabel, fn, danger = true) {
+  openSheet(title, `<p class="mut" style="margin-bottom:16px;white-space:pre-line">${esc(text)}</p><div class="grid2"><button class="btn" data-act="close">Batal</button><button class="btn ${danger ? 'd' : 'p'}" data-act="yes">${yesLabel}</button></div>`);
+  ui.confirm = fn;
+}
+function formSheet(title, fields, submit, label = 'Simpan', extra = '') {
+  openSheet(title, `<form id="form" class="stack" novalidate>${fields}<p class="neg sm" id="formErr" role="alert"></p><button class="btn p w" type="submit">${label}</button>${extra}</form>`);
+  ui.submit = submit;
+}
+const fld = (label, name, value = '', attrs = 'type="text"') => `<label class="field">${label}<input name="${name}" value="${esc(value)}" ${attrs}></label>`;
+const money_fld = (label, name, value = '') => `<label class="field">${label}<input name="${name}" value="${value === '' ? '' : Number(value).toLocaleString('id-ID')}" type="text" inputmode="numeric" data-money placeholder="0" autocomplete="off"></label>`;
+const sel = (label, name, opts, value) => `<label class="field">${label}<select name="${name}">${opts.map(([v, t]) => `<option value="${esc(v)}" ${String(v) === String(value ?? '') ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`;
+const moneyVal = v => { const s = String(v || '').trim(); if (/(jt|juta|rb|ribu|k)\b/i.test(s)) return findAmounts(' ' + wordsToDigits(s.toLowerCase()) + ' ')[0]?.value || 0; const neg = s.startsWith('-'); return (neg ? -1 : 1) * (+s.replace(/[^\d]/g, '') || 0); };
+const walletOpts = () => activeWallets().map(w => [w.id, `${w.name} (${rp(w.balance)})`]);
+
+/* ---------- Grafik SVG ---------- */
+function smooth(pts) {
+  if (pts.length < 2) return pts.length ? `M${pts[0]}` : '';
+  let d = `M${pts[0]}`;
+  for (let i = 0; i < pts.length - 1; i++) { const [x0, y0] = pts[i], [x1, y1] = pts[i + 1], mx = (x0 + x1) / 2; d += `C${mx},${y0} ${mx},${y1} ${x1},${y1}`; }
+  return d;
+}
+function lineChart(id, data, lines) {
+  const vals = data.flatMap(p => lines.map(l => p[l.key])).filter(v => v !== null);
+  if (!vals.length || (lines.every(l => l.key === 'income' || l.key === 'expense') && !vals.some(v => v))) return empty('chart', 'Belum ada data pada periode ini.');
+  const W = 320, H = 130, flow = lines.length > 1;
+  let lo = flow ? 0 : Math.min(...vals), hi = Math.max(...vals); if (hi === lo) { hi += 1; lo -= flow ? 0 : 1; }
+  const x = i => data.length === 1 ? W / 2 : 6 + i * (W - 12) / (data.length - 1), y = v => 10 + (1 - (v - lo) / (hi - lo)) * (H - 20);
+  const paths = lines.map((l, n) => {
+    const pts = data.map((p, i) => p[l.key] === null ? null : [+x(i).toFixed(1), +y(p[l.key]).toFixed(1)]).filter(Boolean);
+    if (!pts.length) return '';
+    const d = smooth(pts);
+    return `<linearGradient id="g${id}${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${l.color}" stop-opacity=".28"/><stop offset="1" stop-color="${l.color}" stop-opacity="0"/></linearGradient>${pts.length > 1 ? `<path d="${d}L${pts.at(-1)[0]},${H}L${pts[0][0]},${H}Z" fill="url(#g${id}${n})"/>` : `<circle cx="${pts[0][0]}" cy="${pts[0][1]}" r="4" fill="${l.color}"/>`}<path d="${d}" fill="none" stroke="${l.color}" stroke-width="2.5" stroke-linecap="round"/>`;
+  }).join('');
+  const every = Math.ceil(data.length / 7);
+  const cw = (W - 12) / Math.max(1, data.length - 1);
+  ui.charts[id] = { data, lines, x };
+  return `<svg class="chart" viewBox="0 0 ${W} ${H + 18}" role="img" aria-label="Grafik ${lines.map(l => l.label).join(' dan ')}">${paths}<line id="c${id}" y1="4" y2="${H}" stroke="currentColor" stroke-dasharray="3 3" opacity="0"/>${data.map((p, i) => (i % every === 0 ? `<text x="${x(i)}" y="${H + 15}" font-size="9" text-anchor="middle" fill="currentColor" opacity=".55">${p.label}</text>` : '') + `<rect x="${x(i) - cw / 2}" y="0" width="${cw}" height="${H}" fill="transparent" data-act="point" data-c="${id}" data-i="${i}"/>`).join('')}</svg><div class="tip" id="t${id}">Ketuk grafik untuk melihat angka</div>`;
+}
+function donut(parts, center, size = 180) {
+  const total = sum(parts, p => p.value), r = 70, C = 2 * Math.PI * r; let off = 0;
+  const gap = parts.filter(p => p.value > 0).length > 1 ? 14 : 0;
+  const arcs = total > 0 ? parts.filter(p => p.value > 0).map(p => { const len = p.value / total * C, s = `<circle cx="90" cy="90" r="${r}" fill="none" stroke="${p.color}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${Math.max(0.1, len - gap)} ${C}" stroke-dashoffset="${-off - gap / 2}"/>`; off += len; return s; }).join('') : `<circle cx="90" cy="90" r="${r}" fill="none" stroke="var(--card2)" stroke-width="16"/>`;
+  return `<div class="ring" style="width:${size}px;height:${size}px;margin:0 auto"><svg viewBox="0 0 180 180" width="${size}" height="${size}" style="transform:rotate(-90deg)">${arcs}</svg><span>${center}</span></div>`;
+}
+const PALETTE = ['#c5f36b', '#b7b5f8', '#f0877a', '#f6e58d', '#6fd3f5', '#f59bc4', '#7ee2b8', '#ff9f5a'];
+
+/* ---------- Komponen ---------- */
+function txRow(t) {
+  const m = t.type === 'transfer' ? { icon: 'swap', color: '#b7b5f8' } : t.type.startsWith('asset') ? { icon: 'trend', color: '#6fd3f5' } : t.type === 'adjustment' ? { icon: 'edit', color: '#9ca3af' } : catMeta(t.category);
+  const where = t.type === 'transfer' ? `${wName(t.walletId)} → ${wName(t.toWalletId)}` : `${t.category}${t.sub ? ' / ' + t.sub : ''} · ${wName(t.walletId)}`;
+  const sign = t.type === 'income' || t.type === 'asset_sell' || (t.type === 'adjustment' && t.amount > 0) ? '+' : t.type === 'transfer' ? '' : '-';
+  return `<button class="item" data-act="txEdit" data-id="${esc(t.id)}"><span class="ic" style="color:${m.color}">${icon(m.icon)}</span><span class="grow"><span class="b ell" style="display:block">${esc(t.name)}</span><span class="mut xs ell" style="display:block">${esc(where)}${t.time ? ' · ' + t.time : ''}</span></span><span class="b ${sign === '+' ? 'in' : ''}" style="white-space:nowrap">${sign}${money(Math.abs(t.amount))}</span></button>`;
+}
+const sortTx = list => [...list].sort((a, b) => b.date.localeCompare(a.date) || (b.time || '').localeCompare(a.time || '') || (b.createdAt || 0) - (a.createdAt || 0));
+function insights() {
+  const out = [], R = periodRange('month'), s = summarize(R.from, R.to), p = summarize(R.pFrom, R.pTo);
+  budgetStatus().filter(b => b.state !== 'ok').slice(0, 2).forEach(b => out.push(b.state === 'over' ? `Anggaran ${b.category} terlampaui ${rp(-b.left)}.` : `Anggaran ${b.category} sudah ${Math.round(b.pct)}%, sisa ${rp(b.left)}.`));
+  if (p.expense) { const d = (s.expense - p.expense) / p.expense * 100; out.push(`Pengeluaran ${d >= 0 ? 'naik' : 'turun'} ${pctStr(Math.abs(d))} dibanding periode sama bulan lalu.`); }
+  if (s.cats[0]) out.push(`Pos terbesar bulan ini ${s.cats[0][0]}: ${rp(s.cats[0][1])} (${pctStr(s.cats[0][1] / s.expense * 100)}).`);
+  if (s.ratio !== null) out.push(s.ratio >= 20 ? `Kamu menyisihkan ${pctStr(s.ratio)} dari pemasukan bulan ini.` : `Rasio tabungan baru ${pctStr(s.ratio)}. Coba sisihkan minimal 20%.`);
+  const a = anomalies()[0]; if (a) out.push(`${a.t.name} (${rp(a.t.amount)}) jauh di atas kebiasaanmu.`);
+  return D().settings.hideBalance ? out.map(x => x.replace(/-?Rp[\d.]+/g, 'Rp••••')) : out;
+}
+
+/* ---------- Halaman ---------- */
+const VIEWS = {
+home() {
+  const R = periodRange('month'), s = summarize(R.from, R.to), h = healthScore(), tips = insights();
+  const todayExp = summarize(today(), today()).expense, daily = D().dailyBudgetBase;
+  const hour = new Date().getHours(), greet = hour < 11 ? 'Selamat pagi' : hour < 15 ? 'Selamat siang' : hour < 19 ? 'Selamat sore' : 'Selamat malam';
+  const trend = series(addDays(today(), -29) < firstDate() ? firstDate() : addDays(today(), -29), today());
+  const bud = budgetStatus().sort((a, b) => b.pct - a.pct).slice(0, 3);
+  const recent = sortTx(D().transactions).slice(0, 5);
+  const mStart = monthStart(today()), dim = +monthEnd(mStart).slice(8), lead = (parseISO(mStart).getDay() + 6) % 7, map = {};
+  txIn(mStart, monthEnd(mStart)).forEach(t => { if (t.type === 'income') map[t.date] = (map[t.date] || 0) + t.amount; if (t.type === 'expense') map[t.date] = (map[t.date] || 0) - t.amount; });
+  const cells = Array(lead).fill('<span></span>');
+  for (let i = 1; i <= dim; i++) { const iso = mStart.slice(0, 8) + pad(i), v = map[iso]; cells.push(`<button class="${ui.date === iso ? 'on' : ''}" data-act="day" data-d="${iso}"><span class="${iso === today() ? 'b' : 'mut'}">${i}</span>${v ? `<small class="${v > 0 ? 'in' : ''}">${v > 0 ? '+' : ''}${mshort(v)}</small>` : ''}</button>`); }
+  const day = sortTx(txIn(ui.date, ui.date));
+  return `<div class="between"><button class="ic" style="border-radius:50%;background:var(--lime);color:var(--onlime);font-weight:800" data-act="go" data-v="settings" aria-label="Pengaturan">${esc(D().userName[0]?.toUpperCase() || 'S')}</button><div class="grow"><p class="mut xs">${greet},</p><h2 class="ell">${esc(D().userName)} 👋</h2></div><button class="iconbtn" data-act="go" data-v="analytics" aria-label="Analitik">${icon('chart')}</button><button class="iconbtn" data-act="go" data-v="settings" aria-label="Pengaturan">${icon('gear')}</button></div>
+  ${D().pendingDrafts.length ? `<button class="card between" style="width:100%;padding:12px 16px" data-act="go" data-v="ai"><span class="b sm">${D().pendingDrafts.length} draf menunggu konfirmasimu</span>${icon('right')}</button>` : ''}
+  <div class="card hero"><div class="between"><span class="mut sm b">Kekayaan bersih</span><button class="iconbtn" data-act="hide" aria-label="${D().settings.hideBalance ? 'Tampilkan' : 'Sembunyikan'} saldo">${icon(D().settings.hideBalance ? 'eyeoff' : 'eye')}</button></div>
+    <div class="big">${money(netWorth())}</div>
+    <div class="between" style="margin-top:14px"><span class="mut sm">Total saldo ${activeWallets().length} rekening</span><span class="b">${money(walletTotal())}</span></div>
+    ${daily ? `<div style="margin-top:12px"><div class="between xs" style="margin-bottom:5px"><span class="mut">Sisa jatah hari ini</span><span class="b">${money(Math.max(0, daily - todayExp))}</span></div>${bar(todayExp / daily * 100, todayExp > daily ? 'over' : '')}</div>` : ''}</div>
+  <div class="grid2"><div class="card"><div class="ic" style="background:var(--lime);color:var(--onlime)">${icon('trend')}</div><p class="b" style="font-size:17px;margin-top:10px">${money(s.income)}</p><p class="mut xs">Pemasukan bulan ini</p></div><div class="card"><div class="ic" style="background:var(--vio);color:#16152e">${icon('receipt')}</div><p class="b" style="font-size:17px;margin-top:10px">${money(s.expense)}</p><p class="mut xs">Pengeluaran bulan ini</p></div></div>
+  <div class="card"><div class="between"><h2>Arus keuangan</h2><button class="btn s" data-act="go" data-v="analytics">Analitik</button></div><p class="legend" style="margin:6px 0"><span><i class="dot" style="background:#c5f36b"></i>Masuk</span><span><i class="dot" style="background:#b7b5f8"></i>Keluar</span><span>30 hari terakhir</span></p>${lineChart('home', trend, [{ key: 'income', color: '#c5f36b', label: 'Masuk' }, { key: 'expense', color: '#b7b5f8', label: 'Keluar' }])}</div>
+  <div class="card"><h2 style="margin-bottom:12px">Statistik pengeluaran</h2>${s.cats.length ? `<div class="row" style="gap:16px">${donut(s.cats.slice(0, 7).map(([c, v]) => ({ value: v, color: catMeta(c).color })), `<b class="sm">${mshort(s.expense)}</b><br><span class="mut xs">bulan ini</span>`, 130)}<div class="grow">${s.cats.slice(0, 5).map(([c, v]) => `<div class="between xs" style="padding:3px 0"><span class="ell"><i class="dot" style="background:${catMeta(c).color}"></i>${esc(c)}</span><b>${Math.round(v / s.expense * 100)}%</b></div>`).join('')}</div></div>` : empty('pie', 'Belum ada pengeluaran bulan ini.')}</div>
+  <button class="card" style="width:100%;text-align:left" data-act="health"><div class="row" style="gap:14px">${donut([{ value: h.score || 0, color: h.score >= 65 ? '#c5f36b' : h.score >= 45 ? '#f6e58d' : '#f0877a' }, { value: h.score === null ? 0 : 100 - h.score, color: 'var(--card2)' }], `<b style="font-size:20px">${h.score ?? '–'}</b>`, 78)}<div class="grow"><h2>Financial Health Score</h2><p class="b sm">${h.label}</p><p class="mut xs">${h.score === null ? 'Catat pemasukan dan minimal 5 pengeluaran.' : `Penilaian ${h.confidence} · ketuk untuk alasannya`}</p></div>${icon('right')}</div></button>
+  <div class="card" style="background:var(--vio);color:#16152e;border-color:var(--vio)"><div class="row b">${icon('spark')}<span>AI Financial Insights</span></div>${tips.length ? tips.slice(0, 4).map(t => `<p class="sm" style="margin-top:8px">• ${esc(t)}</p>`).join('') : '<p class="sm" style="margin-top:8px">Catat beberapa transaksi, lalu aku beri wawasan di sini.</p>'}<button class="btn s" style="margin-top:12px;background:#16152e;color:#fff" data-act="go" data-v="ai">Tanya AI</button></div>
+  <div class="card"><div class="between"><h2>Ringkasan anggaran</h2><button class="btn s" data-act="go" data-v="budget">Semua</button></div>${bud.length ? bud.map(b => `<div style="margin-top:12px"><div class="between xs" style="margin-bottom:5px"><b>${esc(b.category)}</b><span class="mut">${money(b.used)} / ${money(b.limit)}</span></div>${bar(b.pct, b.state)}</div>`).join('') : empty('pie', 'Belum ada anggaran.', '<button class="btn s p" data-act="budgetEdit">Buat anggaran</button>')}</div>
+  <div class="card"><div class="between"><h2>Target tabungan</h2><button class="btn s" data-act="go" data-v="goals">Semua</button></div>${D().goals.length ? D().goals.slice(0, 3).map(g => { const i = goalInfo(g); return `<div style="margin-top:12px"><div class="between xs" style="margin-bottom:5px"><b class="ell">${esc(g.emoji || '🎯')} ${esc(g.title)}</b><span class="mut">${Math.floor(i.pct)}%</span></div>${bar(i.pct, 'v')}</div>`; }).join('') : empty('target', 'Belum ada target.', '<button class="btn s p" data-act="goalEdit">Buat target</button>')}</div>
+  <div class="card"><div class="between"><h2>Transaksi terakhir</h2><button class="btn s" data-act="go" data-v="tx">Semua</button></div>${recent.length ? recent.map(txRow).join('') : empty('list', 'Belum ada transaksi.', '<button class="btn s p" data-act="txNew">Catat transaksi</button>')}</div>
+  <div class="card"><h2 style="margin-bottom:10px">Aktivitas ${fmtMonth(today())}</h2><div class="cal mut xs" style="text-align:center;margin-bottom:4px">${['Sn', 'Sl', 'Rb', 'Km', 'Jm', 'Sb', 'Mg'].map(d => `<b>${d}</b>`).join('')}</div><div class="cal">${cells.join('')}</div><p class="b sm" style="margin-top:14px">Catatan ${fmtDate(ui.date)}</p>${day.length ? day.map(txRow).join('') : '<p class="mut xs" style="padding:8px 0">Belum ada transaksi di tanggal ini.</p>'}</div>`;
+},
+tx() {
+  const f = ui.txq;
+  const opt = (id, list, v) => `<select class="ctl" id="${id}" aria-label="${id}">${list.map(([a, b]) => `<option value="${esc(a)}" ${a === v ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select>`;
+  const cats = [...new Set([...Object.keys(CATEGORY_META), ...D().transactions.map(t => t.category)])];
+  return `${head('Transaksi', 'Riwayat, pencarian, dan statistik', `<button class="btn s" data-act="go" data-v="analytics">${icon('chart')} Analitik</button>`)}
+  <div class="grid2"><button class="btn p" data-act="txNew">${icon('plus')} Catat manual</button><button class="btn v" data-act="go" data-v="ai">${icon('spark')} Via AI</button></div>
+  <input class="ctl" id="q" type="search" placeholder="Cari nama, catatan, kategori…" value="${esc(f.q)}" aria-label="Cari transaksi">
+  <div class="chips">${[['all', 'Semua'], ['expense', 'Pengeluaran'], ['income', 'Pemasukan'], ['transfer', 'Transfer'], ['asset', 'Aset'], ['adjustment', 'Penyesuaian']].map(([v, l]) => `<button class="chip ${f.type === v ? 'on' : ''}" data-act="txType" data-v="${v}">${l}</button>`).join('')}</div>
+  <div class="grid2">${opt('fw', [['all', 'Semua dompet'], ...D().wallets.map(w => [w.id, w.name])], f.wallet)}${opt('fc', [['all', 'Semua kategori'], ...cats.map(c => [c, c])], f.cat)}</div>
+  ${opt('fp', [['all', 'Semua waktu'], ['today', 'Hari ini'], ['week', 'Minggu ini'], ['month', 'Bulan ini'], ['lastmonth', 'Bulan lalu'], ['3m', '3 bulan'], ['6m', '6 bulan'], ['1y', '1 tahun'], ['custom', 'Pilih tanggal']], f.period)}
+  ${f.period === 'custom' ? customRange() : ''}
+  <div id="txlist" class="stack">${txListHTML()}</div>`;
+},
+budget() {
+  const m = ui.budgetMonth + '-01', list = budgetStatus(m), s = summarize(m, monthEnd(m));
+  const total = D().settings.monthlyBudget || sum(list, b => b.limit), used = D().settings.monthlyBudget ? s.expense : sum(list, b => b.used);
+  const p = total ? used / total * 100 : 0;
+  const hist = Array.from({ length: 6 }, (_, i) => addMonths(m, i - 5)).map(x => { const y = summarize(x, monthEnd(x)); return { m: x, spent: D().settings.monthlyBudget ? y.expense : sum(D().budgets, b => y.byCat[b.category] || 0), has: y.list.length }; });
+  const max = Math.max(1, total, ...hist.map(h => h.spent));
+  const other = s.cats.filter(([c]) => !D().budgets.some(b => b.category === c));
+  return `${head('Budget', 'Anggaran bulanan per kategori', `<button class="btn s p" data-act="budgetEdit">${icon('plus')} Pos</button>`)}
+  <div class="between"><button class="iconbtn" data-act="bMonth" data-n="-1" aria-label="Bulan sebelumnya">${icon('back')}</button><h2>${fmtMonth(m)}</h2><button class="iconbtn" data-act="bMonth" data-n="1" aria-label="Bulan berikutnya">${icon('right')}</button></div>
+  <div class="card hero">${donut([{ value: Math.min(used, total), color: p > 100 ? '#f0877a' : p >= 80 ? '#f6e58d' : '#c5f36b' }, { value: Math.max(0, total - used), color: '#38383f' }], `<span class="mut xs">${total >= used ? 'Sisa' : 'Lewat'}</span><br><b style="font-size:17px">${money(Math.abs(total - used))}</b><br><span class="mut xs">${Math.round(p)}% terpakai</span>`)}
+    <div class="between sm" style="margin-top:12px"><span class="mut">Terpakai ${money(used)}</span><span class="mut">Anggaran ${money(total)}</span></div></div>
+  ${p > 100 ? '<div class="banner" style="border-color:var(--red)">Anggaran bulan ini sudah terlampaui.</div>' : p >= 80 ? '<div class="banner">Anggaran hampir habis. Belanja pelan-pelan, ya.</div>' : ''}
+  <div class="grid2"><button class="btn" data-act="budgetTotal">Batas bulanan</button><button class="btn v" data-act="budgetAuto">${icon('spark')} Buat otomatis</button></div>
+  <div class="card">${list.length ? list.map(b => `<button class="item" style="display:block" data-act="budgetEdit" data-id="${esc(b.id)}"><div class="row" style="margin-bottom:8px"><span class="ic" style="color:${catMeta(b.category).color}">${icon(catMeta(b.category).icon)}</span><span class="grow"><b class="sm">${esc(b.category)}</b><br><span class="mut xs">${money(b.used)} dari ${money(b.limit)}</span></span><span style="text-align:right"><b class="sm ${b.left < 0 ? 'neg' : ''}">${money(b.left)}</b><br><span class="tag ${b.state}">${Math.round(b.pct)}% ${b.state === 'over' ? 'terlampaui' : b.state === 'warn' ? (b.pct >= 100 ? 'habis' : 'hampir habis') : ''}</span></span></div>${bar(b.pct, b.state)}</button>`).join('') : empty('pie', 'Belum ada anggaran per kategori.')}</div>
+  <div class="card"><h2>Riwayat 6 bulan</h2><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end;height:120px;margin-top:12px">${hist.map(h => `<div style="height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center"><span class="xs mut">${h.has ? mshort(h.spent) : '–'}</span><div style="height:${Math.max(h.spent ? 4 : 0, h.spent / max * 80)}px;border-radius:8px;background:${total && h.spent > total ? 'var(--red)' : 'var(--vio)'}"></div><span class="xs">${MONTHS_S[parseISO(h.m).getMonth()]}</span></div>`).join('')}</div></div>
+  ${other.length ? `<div class="card"><h2>Di luar anggaran</h2>${other.map(([c, v]) => `<div class="between sm" style="padding:6px 0"><span>${esc(c)}</span><b>${money(v)}</b></div>`).join('')}</div>` : ''}`;
+},
+ai() {
+  const url = getAiProxyUrl();
+  const mode = !url ? 'Mode lokal' : !navigator.onLine ? 'Offline · lokal' : aiStatus.mode === 'fallback' ? 'Fallback lokal' : 'AI online';
+  return `${head('AI Assistant', 'Ngobrol santai soal uangmu', `<button class="chip" data-act="proxy">${icon('gear').replace('class="i"', 'class="i" style="width:14px;height:14px;vertical-align:-3px"')} ${mode}</button>`)}
+  ${D().chatMessages.length ? '' : `<div class="card">${empty('spark', 'Ceritakan saja, misalnya:<br>“tadi makan 25rb sama parkir 10rb pakai ShopeePay”<br>“bulan ini aku boros jajan tidak?”')}</div>`}
+  ${D().chatMessages.slice(-60).map((m, i, a) => `<div class="msg ${m.sender === 'user' ? 'me' : ''}"><div class="bubble">${md(m.text)}${m.facts ? `<details><summary>Angka dari data aplikasi</summary>${md(m.facts)}</details>` : ''}</div>${i === a.length - 1 && m.chips?.length ? `<div class="chips" style="max-width:100%">${m.chips.map(c => `<button class="chip" data-act="say" data-t="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : ''}</div>`).join('')}
+  ${aiStatus.busy ? '<div class="msg"><div class="bubble typing" role="status" aria-label="Sedang memproses"><i></i><i></i><i></i></div></div>' : ''}
+  ${D().pendingDrafts.map(draftCard).join('')}
+  ${D().pendingDrafts.length > 1 ? '<button class="btn p w" data-act="saveAll">Simpan semua yang lengkap</button>' : ''}
+  ${D().chatMessages.length ? '<button class="btn s" data-act="clearChat">Bersihkan riwayat chat</button>' : ''}`;
+},
+goals() {
+  const list = D().goals, saved = sum(list, g => g.current), target = sum(list, g => g.target);
+  return `${head('Goals', 'Saving plans kamu')}
+  <div class="card hero">${donut(list.map((g, i) => ({ value: g.current, color: PALETTE[i % PALETTE.length] })), `<span class="mut xs">Total tabungan</span><br><b style="font-size:17px">${money(saved)}</b><br><span class="in xs">${target ? pctStr(saved / target * 100) : '0%'} dari target</span>`, 210)}</div>
+  <div class="between"><h2>Target saya</h2><button class="btn s p" data-act="goalEdit">${icon('plus')} Target baru</button></div>
+  ${list.length ? list.map((g, i) => { const x = goalInfo(g), c = PALETTE[i % PALETTE.length]; return `<div class="card"><div class="row"><span class="ic" style="font-size:20px">${esc(g.emoji || '🎯')}</span><div class="grow"><b class="ell" style="display:block">${esc(g.title)}</b><span class="mut xs">${g.deadline ? 'Tenggat ' + fmtDate(g.deadline, true) : 'Tanpa tenggat'}</span></div><button class="iconbtn" data-act="goalEdit" data-id="${esc(g.id)}" aria-label="Ubah target">${icon('edit')}</button></div>
+    <div class="row" style="margin-top:12px;gap:14px">${donut([{ value: x.pct, color: c }, { value: 100 - x.pct, color: 'var(--card2)' }], `<b class="sm">${Math.floor(x.pct)}%</b>`, 74)}<div class="grow"><b style="font-size:17px">${money(g.current)}</b><br><span class="mut xs">dari ${money(g.target)}</span><br><span class="xs">${x.remain === 0 ? '<span class="in b">Tercapai 🎉</span>' : x.eta ? 'Perkiraan ' + fmtDate(x.eta, true) : x.need !== null ? `Perlu ${money(x.need)}/bulan` : 'Estimasi muncul setelah ada setoran'}</span></div></div>
+    <div class="grid2" style="margin-top:12px"><button class="btn p s" data-act="goalMove" data-id="${esc(g.id)}" data-n="1">+ Tambah</button><button class="btn s" data-act="goalMove" data-id="${esc(g.id)}" data-n="-1">− Kurangi</button></div>
+    <button class="btn s w" style="margin-top:8px" data-act="goalHist" data-id="${esc(g.id)}">Riwayat & transaksi terkait</button></div>`; }).join('') : `<div class="card">${empty('target', 'Belum ada target. Mulai dari Dana Darurat, yuk.')}</div>`}
+  <div class="chips">${[['Dana darurat', '🛟'], ['Pendidikan', '🎓'], ['Liburan Jepang', '🗾'], ['Kendaraan', '🛵'], ['Rumah', '🏡'], ['Kebutuhan keluarga', '👨‍👩‍👧']].map(([t, e]) => `<button class="chip" data-act="goalEdit" data-t="${t}" data-e="${e}">${e} ${t}</button>`).join('')}</div>`;
+},
+assets() {
+  const groups = [['Bank', 'bank'], ['E-Wallet', 'phone'], ['Tunai', 'wallet']].map(([k]) => ({ k, v: sum(activeWallets().filter(w => w.type === k), w => w.balance) }));
+  ASSET_KINDS.forEach(k => groups.push({ k, v: sum(D().assets.filter(a => a.kind === k), a => a.value) }));
+  const dist = groups.filter(g => g.v > 0), total = sum(dist, g => g.v);
+  return `${head('Aset', 'Rekening, investasi, dan utang', `<button class="btn s" data-act="go" data-v="analytics">${icon('chart')} Tren</button>`)}
+  <div class="card hero"><span class="mut sm b">Net Worth</span><div class="big">${money(netWorth())}</div><div class="between sm" style="margin-top:10px"><span class="mut">Total aset</span><b>${money(walletTotal() + assetTotal())}</b></div><div class="between sm"><span class="mut">Total utang</span><b>${money(debtTotal())}</b></div></div>
+  <div class="card"><h2 style="margin-bottom:10px">Distribusi aset</h2>${total ? `${donut(dist.map((g, i) => ({ value: g.v, color: PALETTE[i % PALETTE.length] })), `<b class="sm">${mshort(total)}</b>`, 160)}<div style="margin-top:12px">${dist.map((g, i) => `<div class="between sm" style="padding:3px 0"><span><i class="dot" style="background:${PALETTE[i % PALETTE.length]}"></i>${g.k}</span><span><b>${money(g.v)}</b> <span class="mut xs">${Math.round(g.v / total * 100)}%</span></span></div>`).join('')}</div>` : empty('wallet', 'Belum ada aset bernilai.')}</div>
+  <div class="card"><div class="between"><h2>Rekening & dompet</h2><button class="btn s p" data-act="walletEdit">${icon('plus')} Dompet</button></div><p class="mut xs">Saldo otomatis mengikuti transaksi.</p>${walletDeck()}<button class="btn s w" style="margin-top:8px" data-act="txNew" data-type="transfer">${icon('swap')} Transfer antar-dompet</button></div>
+  <div class="card"><div class="between"><h2>Investasi & aset lain</h2><button class="btn s p" data-act="assetEdit">${icon('plus')} Aset</button></div><p class="mut xs">Nilai diperbarui manual.</p>${D().assets.length ? D().assets.map(a => `<button class="item" data-act="assetEdit" data-id="${esc(a.id)}"><span class="ic">${icon('trend')}</span><span class="grow"><b class="ell" style="display:block">${esc(a.name)}</b><span class="mut xs ell" style="display:block">${esc(a.kind)} · diperbarui ${fmtDate(a.updatedAt)}${a.note ? ' · ' + esc(a.note) : ''}</span></span><b>${money(a.value)}</b></button>`).join('') : empty('trend', 'Belum ada aset investasi.')}</div>
+  <div class="card"><div class="between"><h2>Utang / kewajiban</h2><button class="btn s" data-act="debtEdit">${icon('plus')} Utang</button></div>${D().debts.length ? D().debts.map(x => `<button class="item" data-act="debtEdit" data-id="${esc(x.id)}"><span class="ic neg">${icon('receipt')}</span><span class="grow"><b>${esc(x.name)}</b><br><span class="mut xs">${x.monthlyPayment ? 'Cicilan ' + money(x.monthlyPayment) + '/bulan' : 'Tanpa cicilan tetap'}</span></span><b class="neg">${money(x.amount)}</b></button>`).join('') : '<p class="mut xs" style="padding-top:8px">Belum ada data utang.</p>'}</div>`;
+},
+analytics() {
+  const R = periodRange(ui.period, ui.custom), s = summarize(R.from, R.to), p = summarize(R.pFrom, R.pTo), data = series(R.from, R.to), n = elapsedDays(R.from, R.to);
+  const tab = ui.anaTab, lines = [{ key: 'income', color: '#c5f36b', label: 'Masuk' }, { key: 'expense', color: '#b7b5f8', label: 'Keluar' }].filter(l => tab === 'all' || tab === 'savings' || l.key === tab);
+  const diff = p.expense ? (s.expense - p.expense) / p.expense * 100 : null;
+  const cats = tab === 'income' ? Object.entries(s.list.filter(t => t.type === 'income').reduce((o, t) => (o[t.category] = (o[t.category] || 0) + t.amount, o), {})).sort((a, b) => b[1] - a[1]) : s.cats;
+  const tot = sum(cats, c => c[1]);
+  const big = s.list.filter(t => t.type === 'expense').sort((a, b) => b.amount - a.amount).slice(0, 5);
+  const months = Array.from({ length: 6 }, (_, i) => addMonths(monthStart(today()), i - 5)).map(m => ({ m, ...summarize(m, monthEnd(m)) }));
+  const mx = Math.max(1, ...months.flatMap(m => [m.income, m.expense]));
+  return `${head('Analytics', R.label, '', true)}
+  <div class="chips">${[['week', 'Minggu ini'], ['month', 'Bulan ini'], ['lastmonth', 'Bulan lalu'], ['3m', '3 bulan'], ['6m', '6 bulan'], ['1y', '1 tahun'], ['custom', 'Custom']].map(([v, l]) => `<button class="chip ${ui.period === v ? 'on' : ''}" data-act="period" data-v="${v}">${l}</button>`).join('')}</div>
+  ${ui.period === 'custom' ? customRange() : ''}
+  <div class="chips">${[['all', 'Semua'], ['income', 'Pemasukan'], ['expense', 'Pengeluaran'], ['savings', 'Tabungan']].map(([v, l]) => `<button class="chip ${tab === v ? 'on' : ''}" data-act="anaTab" data-v="${v}">${l}</button>`).join('')}</div>
+  <div class="card"><p class="mut xs">${tab === 'savings' ? 'Selisih masuk − keluar' : tab === 'income' ? 'Total pemasukan' : tab === 'expense' ? 'Total pengeluaran' : 'Total saldo'}</p><p class="big">${money(tab === 'savings' ? s.saved : tab === 'income' ? s.income : tab === 'expense' ? s.expense : walletTotal())}</p>${lineChart('flow', data, lines)}<p class="legend">${lines.map(l => `<span><i class="dot" style="background:${l.color}"></i>${l.label}</span>`).join('')}</p></div>
+  <div class="grid2"><div class="card"><p class="b">${money(s.income)}</p><p class="mut xs">Pemasukan</p></div><div class="card"><p class="b">${money(s.expense)}</p><p class="mut xs">Pengeluaran</p></div><div class="card"><p class="b">${money(s.expense / n)}</p><p class="mut xs">Rata-rata keluar/hari</p></div><div class="card"><p class="b ${s.ratio < 0 ? 'neg' : 'in'}">${s.ratio === null ? '–' : pctStr(s.ratio)}</p><p class="mut xs">Rasio tabungan</p></div></div>
+  <div class="card" style="background:var(--vio);color:#16152e;border-color:var(--vio)"><b>${diff === null ? 'Belum ada pembanding' : (diff >= 0 ? '+' : '') + pctStr(diff)}</b><p class="xs">${diff === null ? 'Tidak ada pengeluaran pada periode sebelumnya.' : `Pengeluaran ${diff >= 0 ? 'naik' : 'turun'} dibanding ${fmtDate(R.pFrom)}–${fmtDate(R.pTo)} (${money(p.expense)})`}</p></div>
+  <div class="card"><h2>Tren saldo</h2>${lineChart('bal', data, [{ key: 'balance', color: '#6fd3f5', label: 'Saldo' }])}</div>
+  <div class="card"><h2>Net Worth Growth</h2>${lineChart('nw', data, [{ key: 'net', color: '#c5f36b', label: 'Kekayaan bersih' }])}<p class="mut xs">Dihitung mundur dari transaksi dan riwayat nilai aset.</p></div>
+  <div class="card"><h2 style="margin-bottom:12px">Distribusi ${tab === 'income' ? 'pemasukan' : 'pengeluaran'}</h2>${tot ? `${donut(cats.map(([c, v]) => ({ value: v, color: catMeta(c).color })), `<span class="mut xs">Total</span><br><b class="sm">${mshort(tot)}</b>`, 170)}<div style="margin-top:12px">${cats.map(([c, v]) => `<div style="padding:6px 0"><div class="between xs" style="margin-bottom:4px"><span><i class="dot" style="background:${catMeta(c).color}"></i>${esc(c)}</span><span><b>${money(v)}</b> · ${Math.round(v / tot * 100)}%</span></div>${bar(v / tot * 100, 'v')}</div>`).join('')}</div>` : empty('pie', 'Tidak ada data.')}</div>
+  <div class="card"><h2>Perbandingan bulanan</h2><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px">${months.map(m => `<div style="text-align:center"><div style="height:90px;display:flex;align-items:flex-end;justify-content:center;gap:3px"><i style="width:9px;border-radius:5px;background:#c5f36b;height:${m.income / mx * 100}%"></i><i style="width:9px;border-radius:5px;background:#b7b5f8;height:${m.expense / mx * 100}%"></i></div><span class="xs">${MONTHS_S[parseISO(m.m).getMonth()]}</span></div>`).join('')}</div></div>
+  <div class="card"><h2>Pengeluaran terbesar</h2>${big.length ? big.map(txRow).join('') : empty('receipt', 'Tidak ada pengeluaran.')}</div>`;
+},
+settings() {
+  const st = D().settings;
+  return `${head('Pengaturan', '', '', true)}
+  <form id="prefs" class="card stack">${fld('Nama panggilan', 'userName', D().userName, 'type="text" maxlength="30"')}${money_fld('Jatah harian (0 = sembunyikan)', 'daily', D().dailyBudgetBase)}${sel('Dompet bawaan untuk AI', 'def', [['', 'Selalu tanyakan'], ...activeWallets().map(w => [w.id, w.name])], st.defaultWalletId)}${sel('Tema', 'theme', [['dark', 'Gelap'], ['light', 'Terang']], st.theme)}<button class="btn p w" type="submit">Simpan pengaturan</button></form>
+  <div class="card stack"><h2>AI</h2><p class="mut xs">${getAiProxyUrl() ? 'Terhubung ke Worker: ' + esc(getAiProxyUrl()) : 'Belum ada Worker. AI berjalan dengan mesin lokal.'}</p><button class="btn w" data-act="proxy">Pengaturan AI Proxy</button></div>
+  ${accountCard()}
+  <div class="card stack"><h2>Data & keamanan</h2><p class="mut xs">Data tersimpan di browser ini saja. Cadangkan secara berkala.</p><button class="btn p w" data-act="backup">Backup data (JSON)</button><label class="btn w">Restore dari file JSON<input type="file" id="restore" accept=".json,application/json" hidden></label><button class="btn w" data-act="copyData">Salin data sebagai teks</button>${storageGet(BACKUP_KEY) ? '<button class="btn w" data-act="oldBackup">Unduh salinan data versi lama</button>' : ''}<button class="btn d w" data-act="resetAll">Reset semua data (mulai dari awal)</button></div>`;
+},
+};
+const storageGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const customRange = () => `<div class="grid2"><label class="field">Dari<input class="ctl" type="date" id="cfrom" value="${ui.custom.from}"></label><label class="field">Sampai<input class="ctl" type="date" id="cto" value="${ui.custom.to}"></label></div>`;
+function txListHTML() {
+  const f = ui.txq, q = f.q.toLowerCase(), R = f.period === 'all' ? null : periodRange(f.period, ui.custom);
+  const list = sortTx(D().transactions.filter(t => (!q || `${t.name} ${t.category} ${t.note || ''} ${t.sub || ''}`.toLowerCase().includes(q)) && (f.type === 'all' || (f.type === 'asset' ? t.type.startsWith('asset') : t.type === f.type)) && (f.wallet === 'all' || t.walletId === f.wallet || t.toWalletId === f.wallet) && (f.cat === 'all' || t.category === f.cat) && (!R || (t.date >= R.from && t.date <= R.to))));
+  const inc = sum(list.filter(t => t.type === 'income'), t => t.amount), exp = sum(list.filter(t => t.type === 'expense'), t => t.amount);
+  const groups = {}; list.slice(0, ui.limit || 150).forEach(t => (groups[t.date] = groups[t.date] || []).push(t));
+  return `<div class="grid2"><div class="card" style="padding:12px"><p class="b in">${money(inc)}</p><p class="mut xs">Masuk</p></div><div class="card" style="padding:12px"><p class="b">${money(exp)}</p><p class="mut xs">Keluar · ${list.length} transaksi</p></div></div>` +
+    (list.length ? Object.entries(groups).map(([d, items]) => { const net = sum(items, t => t.type === 'income' ? t.amount : t.type === 'expense' ? -t.amount : 0); return `<div class="card"><div class="between sm"><b>${fmtDate(d)}</b><b class="${net > 0 ? 'in' : 'mut'}">${net > 0 ? '+' : ''}${money(net)}</b></div>${items.map(txRow).join('')}</div>`; }).join('') : `<div class="card">${empty('search', 'Tidak ada transaksi yang cocok.')}</div>`) +
+    (list.length > (ui.limit || 150) ? '<button class="btn w" data-act="more">Muat lebih banyak</button>' : '');
+}
+function draftCard(d) {
+  const miss = missingSlots(d), warns = draftWarnings(d);
+  return `<div class="card" style="border-color:${miss.length ? 'var(--yel)' : d.kind === 'delete' ? 'var(--red)' : 'var(--lime)'}"><div class="between"><b class="sm">${d.kind === 'delete' ? 'Konfirmasi hapus' : d.kind === 'update' ? 'Konfirmasi perubahan' : 'Menunggu konfirmasi'}</b><span class="tag ${miss.length ? 'warn' : ''}">${miss.length ? 'Belum lengkap' : 'Siap'}</span></div>
+  <p class="sm" style="margin-top:8px">${esc(describeDraft(d))}</p>${warns.map(w => `<p class="xs neg" style="margin-top:4px">⚠ ${esc(w)}</p>`).join('')}
+  <div class="row" style="margin-top:12px"><button class="btn p s grow" data-act="saveDraft" data-id="${esc(d.id)}" ${miss.length ? 'disabled' : ''}>${d.kind === 'delete' ? 'Ya, hapus' : 'Simpan'}</button>${d.kind === 'tx' ? `<button class="btn s" data-act="editDraft" data-id="${esc(d.id)}">Ubah</button>` : ''}<button class="btn s d" data-act="dropDraft" data-id="${esc(d.id)}">Buang</button></div></div>`;
+}
+
+/* ---------- Form transaksi (manual, edit, draf) ---------- */
+function txForm(base, mode) {
+  const t = { type: 'expense', amount: '', walletId: D().settings.defaultWalletId || activeWallets()[0]?.id, category: 'Makanan & Jajan', date: today(), time: nowTime(), name: '', note: '', ...base };
+  const render = v => {
+    const isFlow = v.type === 'income' || v.type === 'expense';
+    const cats = catsFor(v.type); if (isFlow && !cats.includes(v.category)) v.category = cats[0];
+    const fields = sel('Jenis', 'type', Object.entries(TYPE_LABEL).filter(([k]) => k !== 'unknown'), v.type) +
+      money_fld(v.type === 'adjustment' && mode !== 'edit' ? 'Saldo seharusnya (Rp)' : 'Nominal (Rp)', 'amount', v.amount) +
+      sel(v.type === 'transfer' ? 'Dari dompet' : 'Dompet', 'walletId', walletOpts(), v.walletId) +
+      (v.type === 'transfer' ? sel('Ke dompet', 'toWalletId', walletOpts(), v.toWalletId || activeWallets().find(w => w.id !== v.walletId)?.id) : '') +
+      (v.type.startsWith('asset') ? sel('Aset', 'assetId', [...D().assets.map(a => [a.id, `${a.name} (${rp(a.value)})`]), ...(v.type === 'asset_buy' ? ASSET_KINDS.map(k => ['new:' + k, 'Aset baru: ' + k]) : [])], v.assetId) : '') +
+      (isFlow ? `<div class="grid2">${sel('Kategori', 'category', cats.map(c => [c, c]), v.category)}<label class="field">Subkategori<input name="sub" list="subs" value="${esc(v.sub || '')}"><datalist id="subs">${catMeta(v.category).subs.map(s => `<option value="${s}">`).join('')}</datalist></label></div>` : '') +
+      fld('Nama transaksi', 'name', v.name, 'type="text" maxlength="60" placeholder="mis. Makan siang"') +
+      `<div class="grid2">${fld('Tanggal', 'date', v.date, 'type="date"')}${fld('Waktu', 'time', v.time || '', 'type="time"')}</div>` +
+      (D().goals.length && v.type !== 'adjustment' ? sel('Target tabungan terkait', 'goalId', [['', 'Tidak ada'], ...D().goals.map(g => [g.id, g.title])], v.goalId) : '') +
+      fld('Catatan', 'note', v.note || '', 'type="text" maxlength="200"');
+    formSheet(mode === 'edit' ? 'Ubah transaksi' : mode === 'draft' ? 'Ubah draf' : 'Catat transaksi', fields, fd => {
+      const x = { ...base, ...Object.fromEntries(fd), amount: moneyVal(fd.get('amount')) };
+      x.goalId = fd.get('goalId') || '';
+      if (mode === 'draft') {
+        transact(d => { const i = d.pendingDrafts.findIndex(q => q.id === base.id); if (i >= 0) d.pendingDrafts[i] = { ...d.pendingDrafts[i], ...x, ambiguous: false }; });
+        closeSheet(); render_(); return;
+      }
+      if (x.type === 'adjustment' && mode !== 'edit') {
+        if (x.amount === wallet(x.walletId).balance) throw new Error('Saldo sudah sama');
+        x.amount = x.amount - wallet(x.walletId).balance;
+      }
+      const make = () => {
+        if (String(x.assetId).startsWith('new:')) {
+          if (!(x.amount > 0)) throw new Error('Nominal harus lebih dari 0');
+          const kind = x.assetId.slice(4), id = uid('a');
+          transact(d => d.assets.push({ id, name: kind, kind, value: 0, liquid: kind !== 'Aset lainnya', updatedAt: today(), note: '', history: [] })); x.assetId = id;
+        }
+        if (mode === 'edit') updateTx(base.id, x); else addTx({ ...x, id: undefined });
+        closeSheet(); toast(mode === 'edit' ? 'Transaksi diperbarui' : 'Transaksi tersimpan'); render_();
+      };
+      const err = String(x.assetId).startsWith('new:') ? '' : validateTx(x); if (err) throw new Error(err);
+      if (mode !== 'edit' && findDuplicate({ ...x, name: x.name || x.category })) confirmSheet('Mungkin dobel', `Sudah ada transaksi ${rp(x.amount)} yang sama pada ${fmtDate(x.date)}. Tetap simpan?`, 'Tetap simpan', make, false);
+      else make();
+    }, 'Simpan', mode === 'edit' ? `<button type="button" class="btn d w" data-act="txDel" data-id="${esc(base.id)}">${icon('trash')} Hapus transaksi</button>` : '');
+    const typeSel = $('#form [name=type]'), catSel = $('#form [name=category]');
+    const again = () => { const cur = Object.fromEntries(new FormData($('#form'))); render({ ...v, ...cur, amount: cur.amount ? moneyVal(cur.amount) : '' }); };
+    typeSel.onchange = again; if (catSel) catSel.onchange = again;
+  };
+  render(t);
+}
+
+/* ---------- Render ---------- */
+function render_() {
+  document.documentElement.dataset.theme = D().settings.theme;
+  $('meta[name=theme-color]').content = D().settings.theme === 'light' ? '#f3f3f5' : '#0d0d0f';
+  const main = $('main'); ui.charts = {};
+  const warn = store.corrupt ? '<div class="banner" style="border-color:var(--red)">Data lama tidak bisa dibaca, jadi <b>tidak akan ditimpa</b>. Salinannya disimpan. Restore dari file backup di Pengaturan.</div>' : store.saveError ? '<div class="banner" style="border-color:var(--red)">Browser menolak menyimpan data (mode privat atau penyimpanan penuh).</div>' : '';
+  main.innerHTML = `<div class="stack ${ui.animate ? 'view' : ''}">${warn}${VIEWS[ui.view]()}</div>`;
+  ui.animate = false;
+  main.className = ui.view === 'ai' ? 'chat' : '';
+  document.querySelectorAll('nav button').forEach(b => { const on = b.dataset.v === ui.view; b.classList.toggle('on', on); on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); });
+  $('#composer').hidden = ui.view !== 'ai';
+  $('.fab').style.display = ['home', 'tx', 'assets'].includes(ui.view) ? '' : 'none';
+}
+function go(v) { ui.view = v; ui.animate = true; closeSheet(); render_(); window.scrollTo(0, 0); if (v === 'ai') scrollEnd(false); }
+const scrollEnd = (smoothly = true) => requestAnimationFrame(() => window.scrollTo({ top: document.body.scrollHeight, behavior: smoothly ? 'smooth' : 'auto' }));
+const send = text => handleChat(text, () => { render_(); if (ui.view === 'ai') scrollEnd(); });
+
+function download(name, text) {
+  const a = document.createElement('a'), url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+const backupText = () => JSON.stringify({ app: 'SakuAI', exportedAt: new Date().toISOString(), data: D() }, null, 2);
+function restoreFrom(text) {
+  let d;
+  try { const j = JSON.parse(text); d = j.data || j; if (!isValidData(d)) throw 0; d = migrate(d); }
+  catch (e) { return toast('File bukan backup SakuAI yang valid', true); }
+  confirmSheet('Restore data', `File berisi ${d.wallets.length} dompet, ${d.transactions.length} transaksi, ${d.goals.length} target.\n\nData saat ini akan diganti (salinannya tetap disimpan di browser).`, 'Ganti data', () => {
+    const cur = storageGet(STORAGE_KEY); try { if (cur) localStorage.setItem(RESTORE_BACKUP_KEY, cur); } catch (e) {}
+    const prev = store.data; store.data = d; store.corrupt = false; store.fresh = false;
+    if (!saveData()) { store.data = prev; return toast('Gagal menyimpan', true); }
+    toast('Data dipulihkan'); go('home');
+  });
+}
+
+/* ---------- Aksi (satu listener untuk semua tombol) ---------- */
+const ACTIONS = {
+  go: el => go(el.dataset.v), close: closeSheet, yes: () => { const f = ui.confirm; closeSheet(); if (f) f(); },
+  hide: () => { transact(d => d.settings.hideBalance = !d.settings.hideBalance); render_(); },
+  say: el => send(el.dataset.t), day: el => { ui.date = el.dataset.d; render_(); },
+  point: el => {
+    const c = ui.charts[el.dataset.c], p = c.data[+el.dataset.i], ln = $('#c' + el.dataset.c);
+    ln.setAttribute('x1', c.x(+el.dataset.i)); ln.setAttribute('x2', c.x(+el.dataset.i)); ln.setAttribute('opacity', '.5');
+    $('#t' + el.dataset.c).innerHTML = `<b>${esc(p.long)}</b><br>${c.lines.map(l => `${l.label}: ${p[l.key] === null ? '–' : money(p[l.key])}`).join(' · ')}`;
+  },
+  period: el => { ui.period = el.dataset.v; render_(); }, anaTab: el => { ui.anaTab = el.dataset.v; render_(); },
+  txType: el => { ui.txq.type = el.dataset.v; render_(); }, more: () => { ui.limit = (ui.limit || 150) + 150; render_(); },
+  bMonth: el => { ui.budgetMonth = addMonths(ui.budgetMonth + '-01', +el.dataset.n).slice(0, 7); render_(); },
+  plus: () => openSheet('Tambah', [['txNew', 'edit', 'Catat transaksi', ''], ['go', 'spark', 'Catat lewat AI', 'data-v="ai"'], ['txNew', 'swap', 'Transfer antar-dompet', 'data-type="transfer"'], ['walletEdit', 'wallet', 'Tambah dompet', ''], ['assetEdit', 'trend', 'Tambah aset', ''], ['goalEdit', 'target', 'Target tabungan baru', '']].map(([a, i, l, x]) => `<button class="item" data-act="${a}" ${x}><span class="ic">${icon(i)}</span><b>${l}</b></button>`).join('')),
+  txNew: el => txForm(el.dataset.type ? { type: el.dataset.type } : {}, 'new'),
+  txEdit: el => { const t = D().transactions.find(x => x.id === el.dataset.id); if (t) txForm({ ...t }, 'edit'); },
+  txDel: el => { const t = D().transactions.find(x => x.id === el.dataset.id); if (!t) return toast('Transaksi tidak ditemukan', true); confirmSheet('Hapus transaksi?', `${t.name} · ${rp(Math.abs(t.amount))} · ${fmtDate(t.date)}\nSaldo akan dikembalikan.`, 'Hapus', () => { try { deleteTx(t.id); toast('Transaksi dihapus'); } catch (e) { toast(e.message, true); } render_(); }); },
+  saveDraft: el => {
+    const d = D().pendingDrafts.find(x => x.id === el.dataset.id); if (!d) return;
+    const run = () => { try { const m = executeDraft(d.id); say('✅ ' + m); saveData(); toast('Tersimpan'); } catch (e) { toast(e.message, true); } render_(); };
+    if (d.kind === 'delete') confirmSheet('Hapus transaksi?', describeDraft(d), 'Hapus', run); else run();
+  },
+  saveAll: () => {
+    const msgs = []; for (const d of [...D().pendingDrafts]) if (!missingSlots(d).length && d.kind !== 'delete') { try { msgs.push(executeDraft(d.id)); } catch (e) { msgs.push('⚠️ ' + e.message); } }
+    if (msgs.length) { say('✅ ' + msgs.join('\n✅ ')); saveData(); } toast(msgs.length ? `${msgs.length} draf diproses` : 'Belum ada draf yang lengkap', !msgs.length); render_(); scrollEnd();
+  },
+  editDraft: el => { const d = D().pendingDrafts.find(x => x.id === el.dataset.id); if (d) txForm({ ...d }, 'draft'); },
+  dropDraft: el => { transact(x => x.pendingDrafts = x.pendingDrafts.filter(d => d.id !== el.dataset.id)); toast('Draf dibuang'); render_(); },
+  resetAll: () => cloud.user ? toast('Keluar dari akun dulu sebelum reset', true) : confirmSheet('Reset semua data?', 'Transaksi, dompet, aset, utang, budget, target, chat, dan pengaturan akan dihapus permanen dari browser ini. Backup dulu kalau masih dibutuhkan.', 'Reset', () => {
+    store.fresh = true; // cegah data lama tersimpan lagi
+    try { Object.keys(localStorage).filter(k => k.startsWith('sakuai') && k !== AI_PROXY_STORAGE_KEY).forEach(k => localStorage.removeItem(k)); location.reload(); }
+    catch (e) { store.fresh = false; toast('Reset gagal: ' + e.message, true); }
+  }),
+  clearChat: () => confirmSheet('Bersihkan chat?', 'Hanya riwayat percakapan yang dihapus. Transaksi tetap aman.', 'Bersihkan', () => { transact(d => { d.chatMessages = []; d.aiContext = { lastTxIds: d.aiContext.lastTxIds || [] }; }); render_(); }),
+  health: () => { const h = healthScore(); openSheet('Financial Health Score', `<p class="big">${h.score ?? '–'}<span class="mut sm">${h.score === null ? '' : ' / 100'}</span></p><p class="b">${h.label}</p><p class="mut xs" style="margin-bottom:12px">Data ${h.span} hari · cakupan indikator ${h.coverage}%${h.score !== null ? ' · penilaian ' + h.confidence : ''}. Hanya indikator yang punya data yang dinilai. Ini alat bantu, bukan nasihat keuangan profesional.</p>${h.parts.map(p => `<div style="padding:8px 0"><div class="between sm"><b>${p.label} <span class="mut xs">bobot ${p.weight}</span></b><b>${p.score === null ? '–' : Math.round(p.score * 100)}</b></div>${bar((p.score || 0) * 100)}<p class="mut xs" style="margin-top:4px">${p.reason}</p></div>`).join('')}`); },
+  budgetEdit: el => {
+    const b = D().budgets.find(x => x.id === el.dataset.id);
+    formSheet(b ? 'Ubah anggaran' : 'Anggaran baru', sel('Kategori', 'category', catsFor('expense').map(c => [c, c]), b?.category) + money_fld('Batas per bulan (Rp)', 'limit', b?.limit ?? ''), fd => {
+      const limit = moneyVal(fd.get('limit')), category = fd.get('category'); if (limit <= 0) throw new Error('Batas harus lebih dari 0');
+      transact(d => { if (b) d.budgets = d.budgets.filter(x => x.id !== b.id); const ex = d.budgets.find(x => x.category === category); if (ex) ex.limit = limit; else d.budgets.push({ id: b?.id || uid('b'), category, limit }); });
+      closeSheet(); toast('Anggaran disimpan'); render_();
+    }, 'Simpan', b ? `<button type="button" class="btn d w" data-act="del" data-k="budgets" data-id="${esc(b.id)}">Hapus anggaran</button>` : '');
+  },
+  budgetTotal: () => formSheet('Batas anggaran bulanan', money_fld('Total seluruh pengeluaran (0 = jumlah pos)', 'v', D().settings.monthlyBudget), fd => { transact(d => d.settings.monthlyBudget = Math.max(0, moneyVal(fd.get('v')))); closeSheet(); render_(); }),
+  budgetAuto: () => {
+    const items = suggestBudgets(); if (!items.length) return toast('Belum cukup riwayat pengeluaran', true);
+    confirmSheet('Anggaran dari pola transaksimu', items.map(i => `${i.category}: ${rp(i.limit)} (rata-rata ${rp(i.avg)})`).join('\n') + '\n\nPos keinginan dipangkas 10%, kebutuhan diberi ruang 5%.', 'Terapkan', () => { transact(d => items.forEach(i => { const b = d.budgets.find(x => x.category === i.category); if (b) b.limit = i.limit; else d.budgets.push({ id: uid('b'), category: i.category, limit: i.limit }); })); toast('Anggaran diterapkan'); render_(); }, false);
+  },
+  goalEdit: el => {
+    const g = goal(el.dataset.id);
+    formSheet(g ? 'Ubah target' : 'Target baru', fld('Nama target', 'title', g?.title || el.dataset.t || '', 'type="text" maxlength="60"') + fld('Ikon (emoji)', 'emoji', g?.emoji || el.dataset.e || '🎯', 'type="text" maxlength="8"') + money_fld('Nominal target (Rp)', 'target', g?.target ?? '') + (g ? '' : money_fld('Sudah terkumpul (Rp)', 'current', '')) + fld('Tenggat (opsional)', 'deadline', g?.deadline || '', 'type="date"'), fd => {
+      const title = fd.get('title').trim(), target = moneyVal(fd.get('target')), deadline = fd.get('deadline');
+      if (!title) throw new Error('Isi nama target'); if (target <= 0) throw new Error('Nominal target harus lebih dari 0');
+      transact(d => { const o = { title, target, deadline, targetDate: deadline ? fmtDate(deadline, true) : '', emoji: fd.get('emoji') || '🎯' }; if (g) Object.assign(goal(g.id), o); else d.goals.unshift({ id: uid('g'), current: Math.max(0, moneyVal(fd.get('current'))), history: [], ...o }); });
+      closeSheet(); toast('Target disimpan'); render_();
+    }, 'Simpan', g ? `<button type="button" class="btn d w" data-act="del" data-k="goals" data-id="${esc(g.id)}">Hapus target</button>` : '');
+  },
+  goalMove: el => {
+    const g = goal(el.dataset.id), n = +el.dataset.n;
+    formSheet(n > 0 ? 'Tambah tabungan' : 'Kurangi tabungan', `<p class="mut sm">${esc(g.title)} · saat ini ${rp(g.current)}</p>` + money_fld('Nominal (Rp)', 'amount', ''), fd => {
+      const v = moneyVal(fd.get('amount')); if (v <= 0) throw new Error('Nominal harus lebih dari 0'); if (n < 0 && v > g.current) throw new Error('Melebihi saldo target');
+      const run = () => { try { moveGoal(g.id, v * n); closeSheet(); toast('Tabungan diperbarui'); render_(); } catch (e) { toast(e.message, true); } };
+      if (n < 0) confirmSheet('Kurangi tabungan?', `${rp(v)} akan dikurangi dari “${g.title}”.`, 'Kurangi', run); else run();
+    });
+  },
+  goalHist: el => {
+    const g = goal(el.dataset.id), tx = sortTx(D().transactions.filter(t => t.goalId === g.id));
+    const free = sortTx(D().transactions.filter(t => !t.goalId && ['income', 'transfer', 'asset_buy'].includes(t.type))).slice(0, 20);
+    openSheet(esc(g.title), `<p class="b sm">Setoran manual</p>${g.history.length ? g.history.slice(0, 20).map(h => `<div class="between sm" style="padding:6px 0"><span class="mut">${fmtDate(h.date)}</span><b class="${h.amount > 0 ? 'in' : 'neg'}">${h.amount > 0 ? '+' : ''}${rp(h.amount)}</b></div>`).join('') : '<p class="mut xs">Belum ada.</p>'}<p class="b sm" style="margin-top:14px">Transaksi terkait</p>${tx.length ? tx.map(txRow).join('') : '<p class="mut xs">Belum ada.</p>'}${free.length ? `<form id="form" style="margin-top:14px">${sel('Hubungkan transaksi (menambah saldo target)', 'tx', free.map(t => [t.id, `${fmtDate(t.date)} · ${t.name} · ${rp(t.amount)}`]))}<button class="btn w" style="margin-top:8px" type="submit">Hubungkan</button></form>` : ''}`);
+    ui.submit = fd => { updateTx(fd.get('tx'), { goalId: g.id }); toast('Transaksi dihubungkan'); closeSheet(); render_(); };
+  },
+  cloudLogin: el => cloud.login ? cloud.login(el.dataset.p) : toast('Layanan login belum siap', true),
+  cloudRemote: () => { closeSheet(); cloud.pull(); },
+  cloudLocal: () => { cloud.conflict = false; closeSheet(); cloud.push(); },
+  cloudLogout: () => {
+    if (cloud.base() !== JSON.stringify(store.data)) { cloud.sync(); return toast('Belum tersinkron, coba lagi sebentar', true); }
+    confirmSheet('Keluar akun?', 'Data tetap ada di akun, tetapi dihapus dari HP ini.', 'Keluar', async () => {
+      store.fresh = true; clearTimeout(cloud.timer); await cloud.logout();
+      [STORAGE_KEY, SYNC_KEY, BACKUP_KEY, RESTORE_BACKUP_KEY].forEach(k => localStorage.removeItem(k)); location.reload();
+    });
+  },
+  logoClear: el => { $(`#form [name=${el.dataset.k}]`).value = ''; $(`#form [data-logo=${el.dataset.k}]`).value = ''; toast('Logo dihapus, tekan Simpan'); },
+  cardTap: el => {
+    if (selectedId() === el.dataset.id) return ACTIONS.cardDetail();
+    ui.card = el.dataset.id;
+    el.parentNode.querySelectorAll('.wc').forEach(x => x.classList.toggle('on', x === el));
+    el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  },
+  cardDetail: () => {
+    const w = wallet(selectedId()); if (!w) return; const c = cardOf(w);
+    const rows = [['Jenis', c.kind], ['Bank / penyedia', c.bank], ['Nomor', c.number], ['Pemilik', c.holder], ['Kedaluwarsa', c.exp], ['Saldo', money(w.balance)], ['Catatan', w.note]];
+    openSheet(esc(w.name), `<div class="stack">${rows.map(([k, v]) => `<div class="between sm"><span class="mut">${k}</span><b style="text-align:right;overflow-wrap:anywhere;user-select:text">${esc(v || '-')}</b></div>`).join('')}<button class="btn p w" data-act="walletEdit" data-id="${esc(w.id)}">Edit kartu</button><button class="btn d w" data-act="walletDel" data-id="${esc(w.id)}">Hapus kartu</button></div>`);
+  },
+  cardPrimary: () => { const id = selectedId(); transact(d => { d.settings.defaultWalletId = id; }); toast('Kartu utama diganti'); render_(); },
+  walletEdit: el => {
+    const w = wallet(el.dataset.id);
+    formSheet(w ? 'Ubah dompet' : 'Dompet baru', fld('Nama', 'name', w?.name || '', 'type="text" maxlength="30" placeholder="mis. BCA, GoPay"') + sel('Jenis kartu', 'kind', Object.keys(CARD_KINDS).map(x => [x, x]), w ? cardOf(w).kind : 'Debit Card') + fld('Bank / penyedia', 'bank', w?.card?.bank || '', 'type="text" maxlength="30" placeholder="mis. BCA, BRI, Mandiri, DANA"') + fld('Nomor kartu / rekening', 'number', w?.card?.number || '', 'type="text" maxlength="34" inputmode="numeric" autocomplete="off"') + fld('Nama pemilik', 'holder', w?.card?.holder || '', 'type="text" maxlength="30"') + fld('Kedaluwarsa (BB/TT, opsional)', 'exp', w?.card?.exp || '', 'type="text" maxlength="5" placeholder="08/29"') + [['logoBank', 'Logo bank / dompet'], ['logoNet', 'Logo jaringan kartu']].map(([k, t]) => `<label class="field">${t} (dari galeri)<input type="file" accept="image/*" data-logo="${k}"><input type="hidden" name="${k}" value="${esc(w?.card?.[k] || '')}"></label><button type="button" class="btn s" data-act="logoClear" data-k="${k}">Hapus ${t.toLowerCase()}</button>`).join('') + `<div class="sw" role="radiogroup" aria-label="Desain kartu">${Object.entries(CARD_THEMES).map(([k, t]) => `<label class="t-${k}" style="color:${['silver', 'gold', 'white'].includes(k) ? '#17181b' : '#fff'}"><input type="radio" name="theme" value="${k}" ${(w ? cardOf(w).theme : 'black') === k ? 'checked' : ''}>${t}</label>`).join('')}</div>` + money_fld(w ? 'Saldo sekarang (selisih dicatat sebagai penyesuaian)' : 'Saldo awal (Rp)', 'balance', w?.balance ?? '') + fld('Catatan', 'note', w?.note || ''), fd => {
+      const name = fd.get('name').trim(), bal = moneyVal(fd.get('balance'));
+      if (!name) throw new Error('Isi nama dompet');
+      const card = Object.fromEntries(['kind', 'theme', 'logoBank', 'logoNet', 'bank', 'number', 'holder', 'exp'].map(k => [k, String(fd.get(k) || '').trim()]));
+      if (card.exp && !/^(0[1-9]|1[0-2])\/\d\d$/.test(card.exp)) throw new Error('Kedaluwarsa harus BB/TT, mis. 08/29');
+      if (activeWallets().some(x => x.id !== w?.id && x.name.toLowerCase() === name.toLowerCase())) throw new Error('Nama sudah dipakai');
+      transact(d => {
+        let t = w && wallet(w.id); if (!t) { t = { id: uid('w'), balance: 0 }; d.wallets.push(t); }
+        ui.card = t.id;
+        Object.assign(t, { name, card, type: CARD_KINDS[card.kind], note: fd.get('note'), updatedAt: today() });
+        const diff = bal - t.balance; if (diff) { const c = cleanTx({ type: 'adjustment', amount: diff, walletId: t.id, date: today(), time: nowTime(), name: w ? 'Penyesuaian saldo' : 'Saldo awal' }); applyTx(c, 1); d.transactions.unshift(c); }
+      });
+      closeSheet(); toast('Dompet disimpan'); render_();
+    }, 'Simpan', '<button type="button" class="btn w" data-act="close">Batal</button>' + (w ? `<button type="button" class="btn d w" data-act="walletDel" data-id="${esc(w.id)}">Hapus dompet</button>` : ''));
+  },
+  walletDel: el => {
+    const w = wallet(el.dataset.id);
+    if (w.balance !== 0) return toast('Kosongkan saldo dulu (transfer ke dompet lain)', true);
+    if (activeWallets().length <= 1) return toast('Minimal harus ada satu dompet', true);
+    confirmSheet('Hapus dompet?', `${w.name} akan dihapus. Riwayat transaksinya tetap ada.`, 'Hapus', () => { transact(d => { if (d.transactions.some(t => t.walletId === w.id || t.toWalletId === w.id)) wallet(w.id).archived = true; else d.wallets = d.wallets.filter(x => x.id !== w.id); if (d.settings.defaultWalletId === w.id) d.settings.defaultWalletId = ''; }); render_(); });
+  },
+  assetEdit: el => {
+    const a = asset(el.dataset.id);
+    formSheet(a ? 'Perbarui aset' : 'Aset baru', fld('Nama', 'name', a?.name || '', 'type="text" maxlength="40" placeholder="mis. Emas Antam"') + sel('Jenis', 'kind', ASSET_KINDS.map(x => [x, x]), a?.kind) + money_fld('Nilai terkini (Rp)', 'value', a?.value ?? '') + sel('Mudah dicairkan?', 'liquid', [['1', 'Ya (likuid)'], ['0', 'Tidak']], a ? (a.liquid ? '1' : '0') : '1') + fld('Catatan', 'note', a?.note || '') + (a ? `<p class="mut xs">Terakhir diperbarui ${fmtDate(a.updatedAt, true)}</p>` : ''), fd => {
+      const name = fd.get('name').trim() || fd.get('kind'), value = moneyVal(fd.get('value')); if (value < 0) throw new Error('Nilai tidak boleh negatif');
+      transact(d => { let t = a && asset(a.id); if (!t) { t = { id: uid('a'), value: 0, history: [] }; d.assets.push(t); } Object.assign(t, { name, kind: fd.get('kind'), liquid: fd.get('liquid') === '1', note: fd.get('note') }); if (value !== t.value) setAssetValue(t, value); t.updatedAt = today(); });
+      closeSheet(); toast('Aset disimpan'); render_();
+    }, 'Simpan', a ? `<button type="button" class="btn d w" data-act="del" data-k="assets" data-id="${esc(a.id)}">Hapus aset</button>` : '');
+  },
+  debtEdit: el => {
+    const x = D().debts.find(y => y.id === el.dataset.id);
+    formSheet(x ? 'Ubah utang' : 'Utang baru', fld('Nama', 'name', x?.name || '', 'type="text" maxlength="40"') + money_fld('Sisa utang (Rp)', 'amount', x?.amount ?? '') + money_fld('Cicilan per bulan (Rp)', 'monthly', x?.monthlyPayment ?? '') + fld('Catatan', 'note', x?.note || ''), fd => {
+      const o = { name: fd.get('name').trim() || 'Utang', amount: moneyVal(fd.get('amount')), monthlyPayment: Math.max(0, moneyVal(fd.get('monthly'))), note: fd.get('note') }; if (o.amount < 0) throw new Error('Nominal tidak valid');
+      transact(d => { if (x) Object.assign(d.debts.find(y => y.id === x.id), o); else d.debts.push({ id: uid('u'), ...o }); }); closeSheet(); render_();
+    }, 'Simpan', x ? `<button type="button" class="btn d w" data-act="del" data-k="debts" data-id="${esc(x.id)}">Hapus utang</button>` : '');
+  },
+  del: el => { const { k, id } = el.dataset; confirmSheet('Yakin hapus?', 'Tindakan ini tidak bisa dibatalkan.', 'Hapus', () => { transact(d => d[k] = d[k].filter(x => x.id !== id)); toast('Dihapus'); render_(); }); },
+  proxy: () => {
+    formSheet('Pengaturan AI Proxy', fld('Endpoint URL Cloudflare Worker', 'url', getAiProxyUrl(), 'type="url" placeholder="https://sakuai-proxy.akunmu.workers.dev" autocapitalize="off" autocorrect="off"') + '<p class="mut xs">Kosongkan untuk memakai mesin lokal. API key disimpan sebagai Secret di Worker, jangan pernah ditempel di sini. Saat aktif, pesanmu dan ringkasan data keuangan dikirim ke Worker untuk diproses model AI.</p><p class="sm" id="pstat" role="status"></p>', fd => {
+      const u = fd.get('url').trim().replace(/\/+$/, '');
+      if (u && !/^https:\/\/|^http:\/\/(localhost|127\.0\.0\.1)/i.test(u)) throw new Error('URL harus diawali https://');
+      if (/[?&](key|api_?key|token)=|AIza|sk-/i.test(u)) throw new Error('URL tidak boleh berisi API key');
+      if (u) localStorage.setItem(AI_PROXY_STORAGE_KEY, u); else localStorage.removeItem(AI_PROXY_STORAGE_KEY);
+      aiStatus.mode = ''; closeSheet(); toast(u ? 'AI Proxy tersimpan' : 'Memakai mesin lokal'); render_();
+    }, 'Simpan', '<button type="button" class="btn w" data-act="proxyTest">Test koneksi</button><button type="button" class="btn d w" data-act="proxyReset">Reset</button>');
+  },
+  proxyTest: async () => {
+    const u = $('#form [name=url]').value.trim().replace(/\/+$/, ''), st = $('#pstat');
+    if (!u) return st.textContent = 'Masukkan URL Worker dulu.';
+    st.textContent = 'Menguji koneksi…';
+    const c = new AbortController(), t = setTimeout(() => c.abort(), 8000);
+    try { const req = proxyRequest(u); const r = await fetch(req.url, { method: 'POST', headers: req.headers, body: JSON.stringify({ prompt: 'ping', contextSummary: { ping: true } }), signal: c.signal }); if (!r.ok) throw new Error('HTTP ' + r.status); await r.json(); st.textContent = '✅ Terhubung dan membalas JSON.'; }
+    catch (e) { st.textContent = '❌ Gagal: ' + (e.name === 'AbortError' ? 'timeout' : e.message); }
+    finally { clearTimeout(t); }
+  },
+  proxyReset: () => { localStorage.removeItem(AI_PROXY_STORAGE_KEY); closeSheet(); toast('AI Proxy direset'); render_(); },
+  backup: () => { download(`sakuai-backup-${today()}.json`, backupText()); toast('File backup dibuat'); },
+  copyData: () => navigator.clipboard?.writeText(backupText()).then(() => toast('Data disalin'), () => toast('Gagal menyalin', true)),
+  oldBackup: () => download('sakuai-data-versi-lama.json', storageGet(BACKUP_KEY)),
+  start: el => { store.data = migrate(el.dataset.v === 'seed' ? LEGACY_SEED() : EMPTY_DATA()); store.fresh = false; saveData(); closeSheet(); render_(); },
+};
+
+function boot() {
+  loadData();
+  const nav = [['home', 'home', 'Beranda'], ['tx', 'list', 'Transaksi'], ['budget', 'pie', 'Budget'], ['ai', 'spark', 'AI'], ['goals', 'target', 'Goals'], ['assets', 'wallet', 'Aset']];
+  $('nav').innerHTML = nav.map(([v, i, l]) => `<button data-act="go" data-v="${v}"><span class="w">${icon(i)}</span>${l}</button>`).join('');
+  $('.fab').innerHTML = icon('plus'); $('.send').innerHTML = icon('send');
+  $('#suggest').innerHTML = ['Ringkasan bulan ini', 'Saran hemat', 'Sisa uang berapa?', 'Skor keuanganku', 'Pengeluaran tidak wajar?', 'Buatkan anggaran otomatis'].map(t => `<button type="button" class="chip" data-act="say" data-t="${t}">${t}</button>`).join('');
+  document.addEventListener('click', e => {
+    if (e.target.id === 'modal' && !store.fresh) return closeSheet();
+    const el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
+    try { ACTIONS[el.dataset.act]?.(el); } catch (err) { console.error(err); toast(err.message, true); }
+  });
+  document.addEventListener('submit', e => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    try {
+      if (e.target.id === 'chatForm') {
+        const i = $('#chatInput'); if (aiStatus.busy || !i.value.trim()) return;
+        const v = i.value; i.value = ''; i.style.height = ''; send(v);
+      } else if (e.target.id === 'prefs') {
+        transact(d => { d.userName = fd.get('userName').trim() || 'Kamu'; d.dailyBudgetBase = Math.max(0, moneyVal(fd.get('daily'))); d.settings.defaultWalletId = fd.get('def'); d.settings.theme = fd.get('theme'); });
+        toast('Pengaturan disimpan'); render_();
+      } else ui.submit?.(fd);
+    } catch (err) { console.error(err); const box = $('#formErr'); if (box && $('#modal').classList.contains('open')) box.textContent = err.message; else toast(err.message, true); }
+  });
+  document.addEventListener('input', e => {
+    const t = e.target;
+    if (t.dataset.money !== undefined && /^-?[\d.]+$/.test(t.value)) { const v = moneyVal(t.value); t.value = v ? v.toLocaleString('id-ID') : t.value.replace(/[^\d-]/g, ''); }
+    if (t.id === 'q') { ui.txq.q = t.value; $('#txlist').innerHTML = txListHTML(); }
+    if (t.id === 'chatInput') { t.style.height = 'auto'; t.style.height = Math.min(110, t.scrollHeight) + 'px'; }
+  });
+  document.addEventListener('change', e => {
+    const t = e.target;
+    const map = { fw: 'wallet', fc: 'cat', fp: 'period' };
+    if (map[t.id]) { ui.txq[map[t.id]] = t.value; render_(); }
+    if (t.id === 'cfrom' || t.id === 'cto') { if (validISO(t.value)) { ui.custom[t.id === 'cfrom' ? 'from' : 'to'] = t.value; render_(); } }
+    if (t.id === 'restore' && t.files[0]) { const f = t.files[0]; if (f.size > 8e6) return toast('File terlalu besar', true); f.text().then(restoreFrom, () => toast('File tidak terbaca', true)); t.value = ''; }
+  });
+  let hadDeck = false;
+  const syncDeck = () => {
+    const deck = $('main .deck'), fresh = !!deck && !hadDeck; hadDeck = !!deck;
+    if (!deck) return;
+    const on = deck.querySelector('.wc.on');
+    if (on) deck.scrollLeft = on.offsetLeft - deck.offsetLeft - (deck.clientWidth - on.offsetWidth) / 2;
+    if (fresh) deck.classList.add('enter');
+    let t; deck.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => {
+      const mid = deck.getBoundingClientRect().left + deck.clientWidth / 2;
+      const dist = x => { const r = x.getBoundingClientRect(); return Math.abs(r.left + r.width / 2 - mid); };
+      const near = [...deck.children].sort((a, b) => dist(a) - dist(b))[0];
+      ui.card = near.dataset.id; [...deck.children].forEach(x => x.classList.toggle('on', x === near));
+    }, 90); }, { passive: true });
+  };
+  cloud.init();
+  new MutationObserver(syncDeck).observe($('main'), { childList: true }); syncDeck();
+  document.addEventListener('change', async e => {
+    const k = e.target.dataset?.logo, file = e.target.files?.[0];
+    if (!k || !file) return;
+    const form = e.target.form, save = form.querySelector('[type=submit]'); save.disabled = true;
+    try {
+      const img = await createImageBitmap(file), f = Math.min(1, 160 / Math.max(img.width, img.height));
+      const cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(img.width * f)); cv.height = Math.max(1, Math.round(img.height * f));
+      cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+      form.elements[k].value = cv.toDataURL('image/png');
+    } catch (err) { toast('Gambar tidak bisa dibaca', true); }
+    finally { save.disabled = false; }
+  });
+  $('#chatInput').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#chatForm').requestSubmit(); } });
+  window.addEventListener('storage', e => { if (e.key === STORAGE_KEY && e.newValue) { store.fresh = false; store.corrupt = false; try { const d = JSON.parse(e.newValue); if (isValidData(d)) { store.data = migrate(d); render_(); } } catch (_) {} } });
+  window.addEventListener('online', render_); window.addEventListener('offline', render_);
+  ui.animate = true; render_();
+  if (store.fresh) openSheet('Selamat datang di SakuAI', `<p class="mut sm" style="margin-bottom:14px">Belum ada data tersimpan di browser ini. Pilih cara memulai.</p><button class="btn p w" data-act="start" data-v="empty">Mulai dari kosong</button><button class="btn w" style="margin-top:8px" data-act="start" data-v="seed">Pakai data bawaan versi lama</button><p class="mut xs" style="margin-top:10px">Punya file backup? Pilih “Mulai dari kosong”, lalu Pengaturan → Restore.</p>`);
+  if (store.fresh) $('#sheet [data-act=close]').remove();
+}
+boot();
+
+</script>
+</body>
+</html>
